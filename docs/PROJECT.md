@@ -82,7 +82,8 @@ journal_app/
 │   ├── STATUS.md           # Current phase, progress, next step
 │   ├── DECISIONS.md        # Decisions made and open questions
 │   └── phases/             # One detailed plan per phase
-├── package.json            # Workspace root
+├── package.json            # Workspace root (pins the pnpm version)
+├── pnpm-workspace.yaml     # Lists the workspaces (and pnpm settings, if any)
 ├── docker-compose.yml      # Postgres for local development
 ├── apps/
 │   ├── mobile/             # Expo app
@@ -92,7 +93,7 @@ journal_app/
 │   │       ├── crypto/     # Key derivation and encryption
 │   │       ├── sync/       # Push/pull and conflict handling
 │   │       └── api/        # Calls to the backend
-│   └── api/                # Express backend
+│   └── server/             # Express backend
 │       ├── db/migrations/  # dbmate SQL migrations
 │       └── src/
 │           ├── index.ts
@@ -110,7 +111,8 @@ You'll do these steps yourself as part of Phase 1; ask Claude about any step you
 
 ### Prerequisites
 
-- Node.js 22 LTS or newer
+- Node.js, an even-numbered LTS release (24 or 26); odd-numbered releases are short-lived
+- pnpm, pinned in the root `package.json` (via Corepack)
 - Docker Desktop
 - Git
 - A phone with the **Expo Go** app, or the Android emulator from Android Studio
@@ -119,9 +121,9 @@ You'll do these steps yourself as part of Phase 1; ask Claude about any step you
 ### Outline
 
 1. **Repository:** `git init`, `.gitignore`, first commit of `CLAUDE.md` and `docs/`.
-2. **Workspace root:** a root `package.json` that declares `apps/*` and `packages/*` as workspaces.
+2. **Workspace root:** a root `package.json` and a `pnpm-workspace.yaml` listing `apps/*` and `packages/*`.
 3. **Database:** Docker Compose with Postgres 17; credentials in `.env`, which is git-ignored.
-4. **API:** Express + TypeScript in `apps/api`, a database connection pool, dbmate, and a `GET /api/health` route.
+4. **API:** Express + TypeScript in `apps/server`, a database connection pool, dbmate, and a `GET /api/health` route.
 5. **Mobile:** an Expo TypeScript app in `apps/mobile` that shows the API's health status.
 6. **Shared:** `packages/shared` with the health response type, used by both API and app.
 7. **Check:** the app on your phone shows "API OK, database connected".

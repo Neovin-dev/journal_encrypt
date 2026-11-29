@@ -8,13 +8,17 @@
 - Scope and tech stack are defined: a local-first mobile journal (React Native + Expo)
   with end-to-end encrypted sync to a Node + Express + Postgres backend, in a monorepo.
   See `PROJECT.md` and decisions D-008 to D-015.
-- The folder holds only `CLAUDE.md` and `docs/`. There is no code yet, and it is not a git
-  repository yet (fresh start, D-007).
+- Git repository started fresh (D-007), remote set to a new GitHub repo (D-019).
+- Tasks 1–2 done: workspace root with pnpm pinned, `pnpm-workspace.yaml`, TypeScript 7 at
+  the root, and a shared `tsconfig.base.json` with only environment-independent options.
+  Empty `apps/mobile`, `apps/server` and `packages/shared` folders. No app code yet.
+- The API is an ES module package (D-020).
 
 ## Next step
 
-Phase 1, task 1: `git init`, `.gitignore`, first commit of `CLAUDE.md` and `docs/`.
-Install Expo Go on the Android phone (D-016).
+Task 3 is nearly done: Postgres is reachable on `localhost:5433`. Still to fix: move the
+credentials to `.env` and bind the port to `127.0.0.1` (task 3 review in the phase notes).
+Then task 4: the server skeleton in `apps/server`.
 
 ## Blockers and known issues
 

@@ -1,0 +1,22 @@
+# Data is kept in the `pgdata` volume between restarts (`docker compose down -v` deletes it).
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: journaler
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: journaler
+      POSTGRES_PASSWORD: journaler123456
+      POSTGRES_DB: journaler
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U journaler -d journaler"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:

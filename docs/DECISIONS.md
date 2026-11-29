@@ -68,7 +68,8 @@ copy" the user can merge.
 **Rejected:** last write wins (can lose text), CRDTs (too complex for now).
 
 ### D-013: Monorepo (2026-11-29)
-`apps/mobile`, `apps/api` and `packages/shared` in one repository.
+`apps/mobile`, `apps/server` and `packages/shared` in one repository (backend folder
+named `server`, decided 2026-11-29).
 **Why:** shared types, one place to review, one CI pipeline.
 **Rejected:** separate repositories (types drift apart).
 
@@ -90,18 +91,46 @@ PC over the same Wi-Fi. The release build in Phase 7 targets Android first.
 **Consequence:** the phone reaches the API through the PC's local network IP address, not
 `localhost`. Features Expo Go doesn't support may later need a development build.
 
-### D-017: npm workspaces for the monorepo (2026-11-29), answers O-7
-**Why:** comes with Node, no extra tool to install, and Expo works with it without
-special settings. Simplest for a first monorepo.
-**Rejected:** pnpm (faster and stricter, but React Native needs extra configuration),
-Yarn.
-**Consequence:** one `package-lock.json` at the repository root; install from the root only.
+### D-017: npm workspaces for the monorepo (2026-11-29), answers O-7. **Replaced by D-018.**
+
+### D-018: pnpm workspaces for the monorepo (2026-11-29), replaces D-017
+**Why:** the developer's choice. pnpm is faster, saves disk space, and is stricter: a
+package can only import dependencies it declares, which catches mistakes early. It's
+also widely used in monorepos.
+**Rejected:** npm workspaces (simpler with Expo, but looser), Yarn.
+**Consequences:**
+- Workspaces are listed in `pnpm-workspace.yaml`, not in `package.json`.
+- One `pnpm-lock.yaml` at the repository root; always install from the root.
+- Pin the pnpm version with the `packageManager` field in the root `package.json`
+  (Corepack, which comes with Node, can then provide that exact version).
+- Expo SDK 54 and later support pnpm's default isolated (symlinked) installs, and SDK 52
+  and later configure Metro for monorepos automatically. Use the default; switch to
+  `nodeLinker: hoisted` in `pnpm-workspace.yaml` only if a library breaks.
+  (Source: Expo monorepo guide, checked 2026-11-29.)
+- Only one version of React and React Native may exist in the repository; duplicates
+  cause runtime errors. Check with `pnpm why`.
+
+### D-019: New GitHub repository `journal_encrypt` (2026-11-29), answers O-6
+The fresh history goes to a new repository; the old `journal_app` repository on GitHub is
+left untouched.
+**Why:** no force-push, and the old history isn't destroyed.
+
+### D-020: The backend is an ES module package (2026-11-29)
+The server's `package.json` has `"type": "module"`, its tsconfig uses `NodeNext`, and
+`verbatimModuleSyntax` stays on in the shared base config.
+**Why:** ES modules are the modern Node standard and match how the mobile app and shared
+package are written; `verbatimModuleSyntax` keeps type-only imports explicit.
+**Rejected:** CommonJS.
+**Consequences:**
+- Relative imports in server code need the `.js` extension, even in `.ts` files
+  (`./db.js`), because that's the file Node will load after compiling.
+- `__dirname` and `require` don't exist; use `import.meta.dirname` / `import.meta.url`.
+- Type-only imports must use `import type`.
 
 ## Open
 
 | # | Question | Needed by |
 |---|----------|-----------|
-| O-6 | First push: new GitHub repository, or force-push over the old one? | First push |
 | O-2 | Server-side hashing of the login key: Argon2id or bcrypt? | Phase 3 |
 | O-4 | Crypto library for React Native (e.g. libsodium bindings) and key-derivation settings | Phase 3 |
 | O-9 | Auth tokens: short-lived access token + refresh token, or long-lived session token? | Phase 3 |
