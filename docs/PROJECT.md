@@ -2,34 +2,45 @@
 
 ## 1. What we're building
 
-A **zero-knowledge, end-to-end encrypted journal**. Entries are encrypted in the browser
-before they are sent anywhere. The server and database only ever see ciphertext, so
-even someone with full database access (a leak, a curious admin) can't read them.
+A **mobile journal app with zero-knowledge, end-to-end encryption**, built **local-first**.
+Entries live on the phone and work offline. They are encrypted on the device before they
+are synced, so the server only stores encrypted blobs. Even someone with full database
+access (a leak, a curious admin) can't read them.
 
-That's what makes this more than a CRUD app: it forces real decisions about
-cryptography, authentication, key management and how to build features like search
-when the server can't read the data.
+### Why it's a good portfolio project
+
+It shows three skill areas at once, each with real depth:
+
+- **Backend / systems:** API design, SQL, auth, a sync protocol, tests.
+- **Frontend / UX:** a polished React Native app that works offline.
+- **Security / privacy:** end-to-end encryption, key management, a written threat model.
 
 ### Who it's for
 
-One person writing private daily entries, on one or more devices.
+One person writing private entries on one or more phones.
 
 ### Non-goals (for now)
 
+- A web or desktop version (mobile only)
 - Sharing entries with other people
-- Native mobile apps
 - Server-side AI or analytics on entry content (these would break the zero-knowledge promise)
+
+### Working style
+
+Work happens in bursts, so every phase is small and ends in a working, committed state.
+Picking up after a break means reading `STATUS.md`, not remembering where things were.
 
 ## 2. Goals
 
 | # | Goal | What "done" looks like |
 |---|------|------------------------|
-| 1 | **Zero-knowledge encryption** | Entries are encrypted in the browser with AES-GCM; keys come from the user's passphrase and never reach the server. A threat model is written up. |
-| 2 | **Solid auth** | Sign up, log in and log out with secure sessions (httpOnly cookies), login rate limiting and CSRF protection. |
-| 3 | **Core journaling** | Create, read, edit and delete entries; a list view, newest first. |
-| 4 | **Quality** | Input validation, consistent error handling, integration tests against a real Postgres, CI on every push. |
-| 5 | **Shipped** | Deployed over HTTPS with a strict Content Security Policy and database backups. |
-| 6 | **Stretch** | Search over encrypted entries, offline-first sync, tags, a streak calendar, export. |
+| 1 | **Offline journaling** | Write, edit and delete entries on the phone with no internet. |
+| 2 | **Zero-knowledge encryption** | One master password is stretched on the device into a login key and an encryption key; the server never sees the encryption key or plaintext. A threat model is written up. |
+| 3 | **Encrypted sync** | Entries sync between devices as encrypted blobs. Conflicting edits keep both versions. |
+| 4 | **Solid backend** | Typed REST API, validation, consistent errors, auth with tokens, rate limiting. |
+| 5 | **Quality** | Unit tests for crypto and sync logic, API integration tests against a real Postgres, CI on every push. |
+| 6 | **Shipped** | API deployed over HTTPS with backups; an installable Android build; a README with a demo. |
+| 7 | **Richer content (later)** | Moods and tags, a proper text editor, encrypted photos and videos. |
 
 ## 3. Phases
 
@@ -37,24 +48,28 @@ Work through these in order. Each one should work end to end before the next one
 The current phase and progress live in `STATUS.md`; each phase's detailed plan lives in
 `phases/`.
 
-1. **Foundation:** repo, frontend and backend skeletons, Postgres in Docker, first migration, health-check endpoint.
-2. **Frontend routing:** a hand-written client-side router (History API, link interception, params, 404 page, route guards).
-3. **Auth:** users table with password hashes (Argon2id or bcrypt), sessions, protected API routes, login and signup pages.
-4. **Entries (plaintext first):** CRUD API and UI, so the data flow is clear before encryption is added.
-5. **Encryption:** derive a key from the passphrase, envelope encryption (a data key wrapped by the passphrase key), encrypt and decrypt entries in the browser, a recovery key.
-6. **Tests and CI:** repository and API integration tests, plus a GitHub Actions workflow.
-7. **Deploy:** hosting, environment variables, HTTPS, CSP, backups.
-8. **Stretch:** search, offline mode, tags, export.
+1. **Foundation:** monorepo, Postgres in Docker, API skeleton with a health check, Expo app running on a phone and calling the API, a shared types package.
+2. **Local journaling:** app navigation and on-device SQLite storage; create, list, edit and delete plain-text entries, fully offline. No server involved yet.
+3. **Accounts:** sign up and log in with the master password, key derivation on the device, tokens stored in the phone's secure storage, registered devices.
+4. **Encryption:** entries encrypted on the device, a key hierarchy (a master key wraps a data key), a recovery key, biometric unlock.
+5. **Sync:** push and pull encrypted changes, change tracking, deletions synced as tombstones, conflicts kept as two versions.
+6. **Tests, CI and threat model:** fill test gaps, GitHub Actions for lint, typecheck and tests, write the threat model. (Tests are written in every phase; this phase makes them complete.)
+7. **Ship:** deploy the API with HTTPS and backups, build an Android release with EAS, README with screenshots or a demo video.
+8. **Richer content:** moods and tags, a rich text editor, encrypted photos and videos (object storage, uploads, thumbnails).
+9. **Stretch:** on-device search, streaks and mood charts, export, reminders.
 
 ## 4. Tech stack
 
 | Layer | Choice | Why |
 |-------|--------|-----|
-| Frontend | Vite + **vanilla TypeScript** (no framework) | Learn how the DOM, routing and rendering work underneath frameworks |
-| Crypto | **WebCrypto API** (AES-GCM, PBKDF2) or Argon2id via WASM | Built into browsers and audited; never invent your own crypto |
-| Backend | Node.js + **Express 5** + TypeScript (run with `tsx`) | Small and explicit, so nothing is hidden |
+| Mobile app | **React Native + Expo** (TypeScript), Expo Router for navigation | One codebase for Android and iOS; Expo's cloud builds work from Windows; widely used in industry |
+| On-device storage | **SQLite** (`expo-sqlite`) | A real local database, so the app works fully offline |
+| Secrets on device | **Expo SecureStore** + biometric unlock | Keys and tokens go in the OS keychain/keystore, never in plain storage |
+| Crypto | An audited library such as **libsodium**; exact choice open (O-4) | Never invent your own crypto; React Native has no full WebCrypto |
+| Backend | **Node.js + Express 5 + TypeScript** | Same language as the app, so types are shared; small and explicit |
 | Database | **PostgreSQL 17** with the raw `pg` driver (no ORM) | Learn SQL, indexes and transactions directly |
 | Migrations | **dbmate** | Plain `.sql` files with up and down sections |
+| Shared code | A `packages/shared` workspace | API request and response types used by both app and backend |
 | Local infra | **Docker Compose** | One command to run the database |
 
 ## 5. Project structure (target)
@@ -67,75 +82,51 @@ journal_app/
 │   ├── STATUS.md           # Current phase, progress, next step
 │   ├── DECISIONS.md        # Decisions made and open questions
 │   └── phases/             # One detailed plan per phase
+├── package.json            # Workspace root
 ├── docker-compose.yml      # Postgres for local development
-├── index.html              # Vite entry
-├── package.json            # Frontend
-├── src/                    # Frontend source
-│   ├── main.ts
-│   ├── router/             # Client-side router
-│   ├── pages/              # One module per page
-│   ├── crypto/             # Encryption and key handling
-│   └── api/                # fetch wrappers for the backend
-└── backend/
-    ├── package.json
-    ├── db/migrations/      # dbmate SQL migrations
-    └── src/
-        ├── index.ts        # Express app entry
-        ├── config/         # Env and database connection
-        ├── repositories/   # SQL queries, one file per table
-        ├── routes/         # HTTP handlers
-        └── middleware/     # Auth, validation, errors
+├── apps/
+│   ├── mobile/             # Expo app
+│   │   ├── app/            # Screens (Expo Router: one file per route)
+│   │   └── src/
+│   │       ├── db/         # SQLite schema and queries
+│   │       ├── crypto/     # Key derivation and encryption
+│   │       ├── sync/       # Push/pull and conflict handling
+│   │       └── api/        # Calls to the backend
+│   └── api/                # Express backend
+│       ├── db/migrations/  # dbmate SQL migrations
+│       └── src/
+│           ├── index.ts
+│           ├── config/     # Env and database connection
+│           ├── repositories/  # SQL queries, one file per table
+│           ├── routes/     # HTTP handlers
+│           └── middleware/ # Auth, validation, errors
+└── packages/
+    └── shared/             # Types shared by app and API
 ```
 
 ## 6. Setup
 
-You'll do these steps yourself; ask Claude about any step you're unsure of.
+You'll do these steps yourself as part of Phase 1; ask Claude about any step you're unsure of.
 
 ### Prerequisites
 
 - Node.js 22 LTS or newer
 - Docker Desktop
 - Git
+- A phone with the **Expo Go** app, or the Android emulator from Android Studio
+- An Expo account (free; needed for cloud builds in Phase 7)
 
-### Step 1: Repository
+### Outline
 
-Either restore the earlier history from GitHub (the four commits up to "migrations run"):
+1. **Repository:** `git init`, `.gitignore`, first commit of `CLAUDE.md` and `docs/`.
+2. **Workspace root:** a root `package.json` that declares `apps/*` and `packages/*` as workspaces.
+3. **Database:** Docker Compose with Postgres 17; credentials in `.env`, which is git-ignored.
+4. **API:** Express + TypeScript in `apps/api`, a database connection pool, dbmate, and a `GET /api/health` route.
+5. **Mobile:** an Expo TypeScript app in `apps/mobile` that shows the API's health status.
+6. **Shared:** `packages/shared` with the health response type, used by both API and app.
+7. **Check:** the app on your phone shows "API OK, database connected".
 
-```bash
-git clone https://github.com/Neovin-dev/journal_app.git .
-```
-
-or start fresh with `git init` and point it at the same remote later. Either way, keep
-this `CLAUDE.md` and `docs/` folder.
-
-### Step 2: Database
-
-1. Write `docker-compose.yml` with a `postgres:17-alpine` service, a named volume for
-   its data, and port 5432 exposed.
-2. Keep credentials in a `.env` file and add `.env` to `.gitignore`.
-3. Start it with `docker compose up -d` and check it with `docker compose ps`.
-
-### Step 3: Backend
-
-1. In `backend/`, run `npm init`, then install `express`, `pg` and `dotenv`, plus dev
-   dependencies `typescript`, `tsx`, `dbmate` and the `@types/*` packages.
-2. Add scripts for `dev` (watch mode), `build`, `start` and `db:migrate`.
-3. Set `DATABASE_URL` in `.env`; dbmate reads it too.
-4. Write the first migration: `users` and `journal_entries` (with `encrypted_content BYTEA`
-   and an index on `(user_id, created_at DESC)`).
-5. Add a `GET /health` route that also runs a test query against the database.
-
-### Step 4: Frontend
-
-1. Create a Vite vanilla-TypeScript project in the repo root.
-2. Turn on strict TypeScript options.
-3. Set up a Vite dev-server proxy so `/api` requests go to the backend (this avoids CORS
-   in development).
-
-### Step 5: Check it works
-
-- `docker compose up -d`, then the backend dev script, then `npm run dev` for the frontend.
-- The frontend loads, and `GET /api/health` returns OK with the database connected.
+`phases/phase-1-foundation.md` has the detailed checklist.
 
 ## 7. How we work
 
