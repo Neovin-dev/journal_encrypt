@@ -13,12 +13,12 @@
   the root, and a shared `tsconfig.base.json` with only environment-independent options.
   Empty `apps/mobile`, `apps/server` and `packages/shared` folders. No app code yet.
 - The API is an ES module package (D-020).
+- Task 3 done: Postgres 17 in Docker on `127.0.0.1:5433`, credentials from `.env`.
 
 ## Next step
 
-Task 3 is nearly done: Postgres is reachable on `localhost:5433`. Still to fix: move the
-credentials to `.env` and bind the port to `127.0.0.1` (task 3 review in the phase notes).
-Then task 4: the server skeleton in `apps/server`.
+Task 4: the server skeleton in `apps/server`. Task 3 is done; a new database password is
+deferred until before deploy.
 
 ## Blockers and known issues
 
