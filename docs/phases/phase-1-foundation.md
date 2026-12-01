@@ -22,7 +22,7 @@ and the app on your phone can reach the API, which can reach the database. No fe
       SDK 54); fall back to `nodeLinker: hoisted` only if a library breaks.
 - [x] 3. **Database:** Postgres 17 via Docker Compose, with a named volume for its data.
       Credentials come from `.env`, not from the compose file.
-- [ ] 4. **API skeleton:** `apps/server` (ES module package, D-020) with TypeScript, Express and a watch-mode dev script.
+- [ ] 4. **API skeleton** (in progress): `apps/server` (ES module package, D-020) with TypeScript, Express and a watch-mode dev script.
 - [ ] 5. **Database connection:** one shared `pg` connection pool, configured from
       `DATABASE_URL`.
 - [ ] 6. **Migrations:** dbmate set up, with one small first migration to prove up and

@@ -127,6 +127,18 @@ package are written; `verbatimModuleSyntax` keeps type-only imports explicit.
 - `__dirname` and `require` don't exist; use `import.meta.dirname` / `import.meta.url`.
 - Type-only imports must use `import type`.
 
+### D-021: Claude gives full guidance for setup and config (2026-11-30), refines D-001
+For tooling setup (package.json, tsconfig, Docker, CI, linters, scaffolding) Claude gives
+complete snippets and exact commands; the developer creates the files. Application code
+stays developer-written. **Why:** setup is grunt work and not what the project is meant
+to teach.
+
+### D-022: Claude guides architecture and structure like a senior developer (2026-12-01)
+Claude proposes repository and file layout, module responsibilities, function and type
+names, and design patterns, and explains the tradeoffs. It writes no code inside the
+files. **Why:** structure and design judgement are what a senior developer would pass
+on; writing the implementation is the learning.
+
 ## Open
 
 | # | Question | Needed by |

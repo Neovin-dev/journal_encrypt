@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-11-29
+**Last updated:** 2026-12-01
 **Current phase:** 1 (Foundation), in progress
 
 ## Where things stand
@@ -17,8 +17,8 @@
 
 ## Next step
 
-Task 4: the server skeleton in `apps/server`. Task 3 is done; a new database password is
-deferred until before deploy.
+Task 4 in progress: `apps/server/package.json` is done (ES module, scripts, dev
+dependencies). Still needed: `tsconfig.json`, move `index.ts` into `src/`, a first route. A new database password is deferred until before deploy.
 
 ## Blockers and known issues
 
