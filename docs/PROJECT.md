@@ -81,6 +81,7 @@ journal_app/
 │   ├── PROJECT.md          # Scope, goals, phases, stack, setup (this file)
 │   ├── STATUS.md           # Current phase, progress, next step
 │   ├── DECISIONS.md        # Decisions made and open questions
+│   ├── LEARNING.md         # Concepts learned along the way
 │   └── phases/             # One detailed plan per phase
 ├── package.json            # Workspace root (pins the pnpm version)
 ├── pnpm-workspace.yaml     # Lists the workspaces (and pnpm settings, if any)

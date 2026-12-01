@@ -77,6 +77,7 @@ Each kind of information has exactly one home:
 | Current phase, progress, next step, blockers | `docs/STATUS.md` |
 | Detailed plan, task checklist and notes for one phase | `docs/phases/phase-N-name.md` |
 | Decisions made, with reasons, and open questions | `docs/DECISIONS.md` |
+| Concepts taught: the idea, key points, where it shows up in this repo | [docs/LEARNING.md](docs/LEARNING.md) (read on demand) |
 
 Rules:
 
@@ -91,6 +92,9 @@ Rules:
   `STATUS.md` (read every session) or linked from one of them (read on demand). An
   unlinked doc will never be found by a future session.
 - **Imports go on their own line**, outside code blocks and backticks, or they won't load.
+- **Log what's taught.** When Claude explains a concept in depth, add it to
+  `docs/LEARNING.md` under the right topic, with the date. Don't duplicate an existing
+  entry; extend it.
 - **Check docs against the code.** If a doc disagrees with the code, say so and fix the doc.
 
 ## Project docs (loaded every session)
