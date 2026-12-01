@@ -133,6 +133,27 @@ completely separate step.
 - Bind databases to `127.0.0.1` so only this machine can connect.
 - The **server** is the opposite: it must listen on `0.0.0.0` so the phone can reach it.
 
+### Environment variables and `.env` files (2026-12-01)
+
+**The idea:** a `.env` file is just a text file. Nothing reads it unless a tool is told
+to. Programs only see **environment variables**, which belong to a process and are
+inherited from whatever started it.
+
+- **Docker Compose** reads `.env` next to the compose file automatically, but only to fill
+  `${VAR}` placeholders in the compose file. The values reach Postgres because the
+  `environment:` section passes them into the container's environment. Postgres never
+  reads the file.
+- **Node** reads no file by default. `process.env` only has what the shell or parent
+  process gave it. You load a file explicitly: `node --env-file=...` (built in since
+  Node 20.6, and `tsx` passes it through), or the `dotenv` package.
+- **Format:** `KEY=value` is the standard. Node's loader does no variable expansion, so
+  `DATABASE_URL` must be written out in full.
+- **Production:** no `.env` file at all; the hosting platform sets real environment
+  variables. Code reads `process.env` the same way in both cases.
+- **Good practices:** read `process.env` in one config module, validate required values
+  at startup (fail fast), commit a `.env.example` with keys but no secrets.
+- `tsx watch` restarts on code changes, not on `.env` changes; restart it manually.
+
 ### Postgres container credentials (2026-11-30)
 
 - `POSTGRES_USER` / `POSTGRES_PASSWORD` are only applied when the data volume is first

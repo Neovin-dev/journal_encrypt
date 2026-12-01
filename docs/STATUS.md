@@ -14,11 +14,12 @@
   Empty `apps/mobile`, `apps/server` and `packages/shared` folders. No app code yet.
 - The API is an ES module package (D-020).
 - Task 3 done: Postgres 17 in Docker on `127.0.0.1:5433`, credentials from `.env`.
+- Task 4 done: Express 5 server in `apps/server` (`app.ts` + `index.ts`), port 3000.
 
 ## Next step
 
-Task 4 in progress: `apps/server/package.json` is done (ES module, scripts, dev
-dependencies). Still needed: `tsconfig.json`, move `index.ts` into `src/`, a first route. A new database password is deferred until before deploy.
+Task 4 done (server answers `/health` on localhost and Wi-Fi; review notes in the phase
+file). Next: task 5, a shared `pg` connection pool configured from `DATABASE_URL`. A new database password is deferred until before deploy.
 
 ## Blockers and known issues
 

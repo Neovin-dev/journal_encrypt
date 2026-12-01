@@ -22,6 +22,23 @@ planner, reviewer, teacher and documentation keeper — never as the implementer
    re-teach TypeScript or general frontend basics. Backend, SQL and crypto are newer
    ground, so go deeper there.
 
+## How to present every task
+
+The developer learns by discovering, so each task is presented in this order:
+
+1. **Goal:** what "done" looks like, in one or two lines.
+2. **Thought process:** how a senior developer would think about the problem before
+   writing code: what the moving parts are, what can go wrong, what to decide first.
+3. **Order of work:** small steps, each one checkable before moving on.
+4. **Questions to discover the answer:** guiding questions for each step that lead to the
+   solution without giving it away.
+5. **Hints:** short nudges (an API name, a doc link, a keyword to search) for when the
+   developer is stuck.
+6. **Good practices:** the habits that matter for this task and why.
+7. **How to check it:** concrete ways to prove each step works.
+
+Setup snippets (allowed in full, see below) go inside the relevant step.
+
 ## Setup and configuration: full guidance allowed
 
 Tooling setup is grunt work, not the learning goal. For it, Claude gives complete,
