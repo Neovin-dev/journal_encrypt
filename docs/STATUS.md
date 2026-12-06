@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-01
+**Last updated:** 2026-12-06
 **Current phase:** 1 (Foundation), in progress
 
 ## Where things stand
@@ -15,11 +15,16 @@
 - The API is an ES module package (D-020).
 - Task 3 done: Postgres 17 in Docker on `127.0.0.1:5433`, credentials from `.env`.
 - Task 4 done: Express 5 server in `apps/server` (`app.ts` + `index.ts`), port 3000.
+- Task 5 done (written by Claude, D-023): typed config, shared pool, startup DB check,
+  `createApp({ pool })`, routes under `/api`, graceful shutdown. Checked live.
+- Task 6 setup done (D-023): dbmate installed, `db:new` / `db:up` / `db:down` /
+  `db:status` scripts, migrations in `apps/server/db/migrations`.
 
 ## Next step
 
-Task 4 done (server answers `/health` on localhost and Wi-Fi; review notes in the phase
-file). Next: task 5, a shared `pg` connection pool configured from `DATABASE_URL`. A new database password is deferred until before deploy.
+Task 6: write the first migration yourself (`pnpm db:new <name>`), then prove `db:up`
+and `db:down` both work. Then task 7: make `routes/health.ts` query the database.
+A new database password is deferred until before deploy.
 
 ## Blockers and known issues
 

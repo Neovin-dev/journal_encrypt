@@ -95,6 +95,7 @@ Each kind of information has exactly one home:
 | Detailed plan, task checklist and notes for one phase | `docs/phases/phase-N-name.md` |
 | Decisions made, with reasons, and open questions | `docs/DECISIONS.md` |
 | Concepts taught: the idea, key points, where it shows up in this repo | [docs/LEARNING.md](docs/LEARNING.md) (read on demand) |
+| Longer study notes on one topic, in simple language, with self-test questions | `docs/study/<topic>.md`, each linked from `LEARNING.md` |
 
 Rules:
 

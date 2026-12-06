@@ -4,6 +4,15 @@ Concepts explained while building this project, so they can be looked up later. 
 section per concept: the idea, the key points, and where it shows up in this repo.
 Newest topics are added at the end of their group.
 
+## Study notes (longer, one topic each)
+
+- [Connection pools](study/connection-pool.md): why a pool, `Pool` vs `Client`,
+  `pool.query` vs `pool.connect`, `$1` parameters, the `error` event (2026-12-06)
+- [Migrations with dbmate](study/dbmate.md): up/down files, `schema_migrations`, our
+  `db:*` scripts, the golden rules (2026-12-06)
+- [How the server starts](study/server-setup.md): a walkthrough of the setup Claude
+  wrote under D-023, file by file (2026-12-06)
+
 ---
 
 ## Monorepo and packages

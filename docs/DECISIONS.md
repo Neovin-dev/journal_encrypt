@@ -139,6 +139,14 @@ names, and design patterns, and explains the tradeoffs. It writes no code inside
 files. **Why:** structure and design judgement are what a senior developer would pass
 on; writing the implementation is the learning.
 
+### D-023: One-time exception: Claude wrote the server plumbing (2026-12-06)
+At the developer's request, Claude wrote the server wiring so only real backend work is
+left: `config/env.ts`, `db/pool.ts`, `createApp({ pool })` with an `/api` router,
+startup database check and graceful shutdown in `index.ts`, plus dbmate install and
+scripts and `.env.example`. **Why:** the developer wants to get to the actual Express
+and SQL work. The mentor-only rule (D-001) still applies from here on: the first
+migration, the database health check (task 7) and all feature code are the developer's.
+
 ## Open
 
 | # | Question | Needed by |

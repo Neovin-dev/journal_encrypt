@@ -23,10 +23,10 @@ and the app on your phone can reach the API, which can reach the database. No fe
 - [x] 3. **Database:** Postgres 17 via Docker Compose, with a named volume for its data.
       Credentials come from `.env`, not from the compose file.
 - [x] 4. **API skeleton:** `apps/server` (ES module package, D-020) with TypeScript, Express and a watch-mode dev script.
-- [ ] 5. **Database connection:** one shared `pg` connection pool, configured from
-      `DATABASE_URL`.
-- [ ] 6. **Migrations:** dbmate set up, with one small first migration to prove up and
-      down both work. The real tables are designed in Phase 3.
+- [x] 5. **Database connection:** one shared `pg` connection pool, configured from
+      `DATABASE_URL` (written by Claude as a one-time exception, D-023).
+- [ ] 6. **Migrations:** dbmate set up (done, D-023), with one small first migration to
+      prove up and down both work (yours). The real tables are designed in Phase 3.
 - [ ] 7. **Health check:** `GET /api/health` returns OK only if a test query to the
       database succeeds.
 - [ ] 8. **Shared package:** `packages/shared` exporting the health response type, imported
@@ -124,3 +124,17 @@ To address:
 4. **The PC's Wi-Fi IP changes** (it was `.8`, now `.7`; assigned by the router). The
    mobile app must not hard-code it (task 9).
 5. Small: add `"private": true` to the server's `package.json`.
+
+### Server plumbing, 2026-12-06 (written by Claude, D-023)
+
+`src/` layout: `config/env.ts` (reads and checks `.env`), `db/pool.ts` (`createPool`,
+`checkConnection`), `app.ts` (`createApp({ pool })`, mounts `/api`), `routes/index.ts`
+(collects routers), `routes/health.ts` (static for now), `index.ts` (startup and
+shutdown). Health moved from `/health` to `/api/health`. The empty `controller/` and
+`middlewares/` folders are the developer's.
+
+- `.env`'s `DATABASE_URL` used `${POSTGRES_USER}` placeholders, which Node doesn't expand;
+  rewritten with literal values plus `?sslmode=disable` (dbmate needs it for local Postgres).
+- dbmate runs with `--no-dump-schema` because `pg_dump` isn't installed on the host.
+- Checked live: server prints "Database connected", `/api/health` answers, `PORT=abc` and
+  a missing `DATABASE_URL` stop startup with clear messages, `pnpm db:status` connects.

@@ -6,7 +6,11 @@
   "private": true,
   "scripts": {
     "dev": "tsx watch --env-file=../../.env src/index.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "db:new": "dbmate --env-file ../../.env --migrations-dir db/migrations --no-dump-schema new",
+    "db:up": "dbmate --env-file ../../.env --migrations-dir db/migrations --no-dump-schema up",
+    "db:down": "dbmate --env-file ../../.env --migrations-dir db/migrations --no-dump-schema rollback",
+    "db:status": "dbmate --env-file ../../.env --migrations-dir db/migrations --no-dump-schema status"
   },
   "keywords": [],
   "author": "",
@@ -19,6 +23,7 @@
     "@types/express": "^5.0.6",
     "@types/node": "^26.6.11",
     "@types/pg": "^8.23.1",
+    "dbmate": "^2.38.2",
     "tsx": "^4.23.15"
   }
 }

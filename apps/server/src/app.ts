@@ -1,14 +1,19 @@
+// Builds the Express app. It doesn't start listening (index.ts does that),
+// so tests can create an app with their own pool and call it directly.
+
 import express from "express";
+import type { Pool } from "pg";
+import { createApiRouter } from "./routes/index.js";
 
-const app = express();
+export interface AppDeps {
+  pool: Pool;
+}
 
-app.use(express.json());
+export function createApp(deps: AppDeps) {
+  const app = express();
 
-app.get("/health", (_, res) => {
-  res.json({
-    status: "ok",
-    message: "Server is running",
-  });
-});
+  app.use(express.json());
+  app.use("/api", createApiRouter(deps));
 
-export default app;
+  return app;
+}
