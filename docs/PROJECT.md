@@ -108,6 +108,9 @@ journal_app/
 │           └── middlewares/   # Auth, validation, errors
 └── packages/
     └── shared/             # Types shared by app and API
+        └── src/
+            ├── index.ts    # The only entry point: re-exports, no definitions
+            └── health.ts   # One file per feature, API request/response types only
 ```
 
 ## 6. Setup
