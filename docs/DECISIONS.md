@@ -147,6 +147,18 @@ scripts and `.env.example`. **Why:** the developer wants to get to the actual Ex
 and SQL work. The mentor-only rule (D-001) still applies from here on: the first
 migration, the database health check (task 7) and all feature code are the developer's.
 
+### D-024: Server layers: routes, controllers, repositories (2026-12-07)
+Each feature is split across:
+- `routes/<feature>.ts`: paths only (which method and URL calls which controller function);
+- `controller/<feature>.ts`: the handlers (read and validate the request, call
+  repositories, send the response);
+- `repositories/<table>.ts`: the SQL, one file per table.
+
+Migrations hold only the table shape (`CREATE`/`ALTER`/`DROP`), never queries.
+**Why:** the developer's choice. Each file has one job, and the route files read like a
+table of contents for the API.
+**Rejected:** handlers inside the route files (fewer files, but paths and logic mixed).
+
 ## Open
 
 | # | Question | Needed by |

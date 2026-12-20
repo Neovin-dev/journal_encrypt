@@ -41,6 +41,22 @@ Benefits:
 - Requests skip the setup cost, because the connection is already open.
 - The number of connections has a **hard limit**, so Postgres is never flooded.
 
+### The life of one connection (it is not a thread)
+
+A pooled connection is an open network line to Postgres, not a thread. Node runs your
+JavaScript on **one** thread; on the Postgres side, each connection has its own process.
+
+1. The pool starts empty. Connections are opened when first needed, up to `max`.
+2. `pool.query()` borrows a free connection, or opens one, or waits in line if all are busy.
+3. The SQL is sent. While Postgres works, Node is free to handle other requests.
+4. The result arrives and the connection goes **back to the pool, still open**.
+5. The next query reuses it. It is closed only after sitting unused for 10 seconds
+   (`idleTimeoutMillis`), or when `pool.end()` runs.
+
+A connection is borrowed **per query**, not per HTTP request: a request that runs three
+`pool.query()` calls may use three different connections. That is why transactions need
+`pool.connect()`.
+
 ## 3. `Client` vs `Pool` in the `pg` library
 
 | | `Client` | `Pool` |

@@ -25,9 +25,9 @@ and the app on your phone can reach the API, which can reach the database. No fe
 - [x] 4. **API skeleton:** `apps/server` (ES module package, D-020) with TypeScript, Express and a watch-mode dev script.
 - [x] 5. **Database connection:** one shared `pg` connection pool, configured from
       `DATABASE_URL` (written by Claude as a one-time exception, D-023).
-- [ ] 6. **Migrations:** dbmate set up (done, D-023), with one small first migration to
+- [x] 6. **Migrations:** dbmate set up (done, D-023), with one small first migration to
       prove up and down both work (yours). The real tables are designed in Phase 3.
-- [ ] 7. **Health check:** `GET /api/health` returns OK only if a test query to the
+- [x] 7. **Health check:** `GET /api/health` returns OK only if a test query to the
       database succeeds.
 - [ ] 8. **Shared package:** `packages/shared` exporting the health response type, imported
       by the API.
@@ -138,3 +138,44 @@ shutdown). Health moved from `/health` to `/api/health`. The empty `controller/`
 - dbmate runs with `--no-dump-schema` because `pg_dump` isn't installed on the host.
 - Checked live: server prints "Database connected", `/api/health` answers, `PORT=abc` and
   a missing `DATABASE_URL` stop startup with clear messages, `pnpm db:status` connects.
+
+### Review, 2026-12-20: first migration (task 6)
+
+`20261206171709.sql` creates `client` and `client_details` (one-to-one, `ON DELETE CASCADE`).
+- [x] Down section drops the child table first (it was the other way round).
+- [x] `db:down` then `db:up` works: the tables were recreated (their internal IDs changed).
+- [ ] These are practice tables, not part of the journal design (the server should hold as
+      little personal data as possible). Remove them before designing the Phase 3 tables.
+
+### Review, 2026-12-20: health check (task 7)
+
+`controller/health.ts` asks the database and handles failure; the layering (D-024) is right.
+Tested against a working database, a dead port and a wrong password. Fixed and
+re-tested the same day, including a hanging database (503 after 2 seconds):
+- [x] The failure answer sent the raw error to the caller (it revealed the database address
+      and user name). Log it on the server and send a fixed message.
+- [x] Failure status is 503 (was 404).
+- [x] One answer shape: `{ database: "connected" | "disconnected" }`, with the HTTP status
+      saying OK or not (task 8 turns it into a type).
+- [x] Set `connectionTimeoutMillis` in `db/pool.ts`, so a hanging database fails quickly.
+
+### Plan, 2026-12-20: shared package (task 8)
+
+Proposed: types only, consumed as `.ts` source, no build step. Type-only imports are erased
+before running, so production `node dist/...` never needs the package. Revisit if `shared`
+ever exports real code (e.g. validation schemas), which would need compiling or bundling.
+
+### Remaining steps and why (2026-12-20)
+
+| Step | Why it is needed |
+|---|---|
+| 8.1 Config files for `packages/shared` | Makes the folder a package that others can import |
+| 8.2 `HealthResponse` type | One definition of the answer, so server and app cannot drift apart |
+| 8.3 Use it in the health controller | The type only protects code that uses it |
+| 9.1 Create the Expo app | The starting project: navigation, bundler, TypeScript |
+| 9.2 Open it in Expo Go | Proves phone and PC can talk before any of our code is involved |
+| 9.3 Configure the server address | `localhost` on the phone is the phone; the PC address changes, so it is a setting |
+| 9.4 Call `/api/health` | First full trip: phone, server, database |
+| 9.5 Show every state | Networks fail; the user must see what is happening |
+| 10.1 Write the README | Anyone (including us after a break) can start the project |
+| 10.2 Follow it from a fresh clone | Finds the steps that only work on this PC |

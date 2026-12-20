@@ -101,6 +101,22 @@ Each script is the same dbmate command plus some options:
 dbmate reads the database address from **`DATABASE_URL`**, the same variable the server
 uses. That's why the variable has that name.
 
+### What happens when you run `pnpm db:status` from the root
+
+1. The root `package.json` script `db:status` runs `pnpm --filter @journal_app/server db:status`.
+2. That runs the server's `db:status` script inside `apps/server`:
+   `dbmate --env-file ../../.env ... status`.
+3. dbmate reads `DATABASE_URL` from `.env` and connects to Postgres.
+4. It makes **two lists** and compares them:
+   - the **files** in `db/migrations/` (each file name starts with a version number);
+   - the **rows** in the `schema_migrations` table (versions that already ran).
+5. It prints:
+   - **Applied** = files whose version **is** in the table (already ran);
+   - **Pending** = files whose version **is not** in the table yet (`db:up` would run them).
+
+`status` only reads; it changes nothing. If the `schema_migrations` table doesn't exist
+yet (nothing has ever run), every file counts as pending.
+
 ## 6. Why `?sslmode=disable` is in `DATABASE_URL`
 
 dbmate tries an encrypted (SSL) connection by default. The local Docker Postgres has no

@@ -3,13 +3,12 @@
 
 import { Router } from "express";
 import type { AppDeps } from "../app.js";
+import { createGetHealth } from "../controller/health.js";
 
-export function createHealthRouter(_deps: AppDeps): Router {
+export function createHealthRouter(deps: AppDeps): Router {
   const router = Router();
 
-  router.get("/", (_req, res) => {
-    res.json({ status: "ok", message: "Server is running" });
-  });
+  router.get("/", createGetHealth(deps));
 
   return router;
 }

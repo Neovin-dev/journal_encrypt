@@ -5,7 +5,11 @@ import pg from "pg";
 import type { Pool } from "pg";
 
 export function createPool(connectionString: string): Pool {
-  const pool = new pg.Pool({ connectionString, max: 10 });
+  const pool = new pg.Pool({
+    connectionString,
+    max: 10,
+    connectionTimeoutMillis: 2000,
+  });
 
   // An idle client can lose its connection (e.g. the database restarts).
   // Without this listener, that error would crash the whole process.

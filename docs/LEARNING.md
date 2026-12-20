@@ -173,6 +173,84 @@ inherited from whatever started it.
 
 ---
 
+## Backend structure
+
+### Tables vs queries: the server's layers (2026-12-06)
+
+**The idea:** the **shape** of the data and the **use** of the data live in different places.
+
+| Layer | Folder | Job | Knows about |
+|---|---|---|---|
+| Migrations | `apps/server/db/migrations/` | Shape: `CREATE TABLE`, `ALTER TABLE`, indexes. Runs once per database | SQL only |
+| Repositories | `apps/server/src/repositories/` | Use: `SELECT`, `INSERT`, `UPDATE`, `DELETE`. One file per table, one function per query | SQL and the pool, nothing about HTTP |
+| Routes | `apps/server/src/routes/` | Paths only: which method and URL calls which controller function | Express `Router`, nothing else |
+| Controllers | `apps/server/src/controller/` | HTTP: read the request, validate it, call repositories, send the response | HTTP, never writes SQL |
+| Shared types | `packages/shared/` | Request and response shapes used by both the app and the server | Types only |
+
+- A request flows like this: route → controller → repository → pool → Postgres (D-024).
+- Repositories turn database rows (`snake_case`) into TypeScript objects (`camelCase`).
+- Repository functions take the pool (or a transaction client) as a parameter, so
+  several of them can run inside one transaction.
+- Table habits: plural `snake_case` names, `NOT NULL` unless empty is meaningful,
+  `created_at` / `updated_at` as `timestamptz`, a foreign key for every link between
+  tables, an index for every column you search by.
+- Local-first consequence: entries are created on the phone while offline, so their IDs
+  will be **UUIDs** made on the device, not numbers counted by the server.
+
+### Who passes `req` and `res` to a handler (2026-12-20)
+
+- `router.get("/", createGetHealth(deps))` calls the **outer** function once, at startup.
+  It returns the **inner** function (the handler), which Express stores.
+- On each matching request, **Express** calls the stored handler as `handler(req, res, next)`.
+  Same idea as `button.addEventListener("click", fn)`: the browser passes `event` to `fn`.
+- The order of the parameters matters, not their names. `_req` means "unused on purpose".
+- The inner function still sees `deps` because of a **closure**.
+
+### Health checks in production: liveness vs readiness (2026-12-20)
+
+- **Liveness** ("is the process running?"): returns 200 and checks nothing else. If it
+  fails, the platform **restarts** the server.
+- **Readiness** ("can it do useful work?"): also checks what every request needs, here
+  Postgres with `SELECT 1`. If it fails, the platform **stops sending traffic** (503).
+- Never put the database in the liveness check: a database outage would make the platform
+  restart healthy servers over and over, which fixes nothing.
+- Keep checks cheap, give them a short timeout, and never return error details.
+- This repo: one `/api/health` that checks the database (readiness style). Consider
+  splitting off a liveness route in Phase 7, depending on the host (O-5).
+
+### Server, database, schema, table (2026-12-13)
+
+- One Postgres **server** (our Docker container) holds several **databases**. Each
+  database holds **schemas**, and each schema holds **tables**:
+  `server (localhost:5433) → database (journaler) → schema (public) → table (client)`.
+- Databases are fully separate: one connection sees only one database, and queries can't
+  join across databases. Schemas inside one database *can* be mixed in a query.
+- Built-in databases: `postgres` (an empty default to connect to for admin work),
+  `template1` (copied each time `CREATE DATABASE` runs), `template0` (an untouched
+  backup of the template). `journaler` was created by `POSTGRES_DB` in `.env`.
+- Tools must point at the right database: `DATABASE_URL` ends in `/journaler`, and
+  DataGrip's "Database" field must say `journaler` too.
+- The other project's container on port 5432 is a different **server**, not just another database.
+
+### ORM schema files vs hand-written migrations (2026-12-07)
+
+- **Both approaches end in migration files.** An ORM like Prisma or Drizzle has you edit
+  a schema file describing the *final* shape. Its tool compares that with the last
+  state and **generates** the SQL migration (`prisma migrate dev`). With dbmate you
+  **write** that SQL yourself.
+- **Declarative** (ORM: "this is how it should look") vs **imperative** (dbmate: "these
+  are the steps to get there").
+- **Hand-written costs:** more typing; the current shape is spread over many files (look
+  in the database with `\d table`, or at the latest migrations); TypeScript row types
+  are written by hand in the repositories, while an ORM generates them.
+- **Hand-written gains:** you learn the SQL; full control (renames, data moves,
+  constraints and indexes the ORM can't express); no surprises like a generated "drop
+  column and add a new one" for a rename, which loses data. Even ORM users must read
+  and sometimes edit the generated SQL, so this skill carries over.
+- Changing a table later = a **new** migration with `ALTER TABLE`; never edit the old one.
+
+---
+
 ## React for a Vue developer
 
 ### Concept map (2026-11-29)

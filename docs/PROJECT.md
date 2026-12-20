@@ -99,10 +99,13 @@ journal_app/
 │       ├── db/migrations/  # dbmate SQL migrations
 │       └── src/
 │           ├── index.ts
-│           ├── config/     # Env and database connection
+│           ├── app.ts      # createApp({ pool }), mounts /api
+│           ├── config/     # Reads and checks .env (env.ts)
+│           ├── db/         # The shared connection pool (pool.ts)
+│           ├── routes/     # Paths only: URL → controller function (D-024)
+│           ├── controller/ # Handlers: validate, call repositories, respond
 │           ├── repositories/  # SQL queries, one file per table
-│           ├── routes/     # HTTP handlers
-│           └── middleware/ # Auth, validation, errors
+│           └── middlewares/   # Auth, validation, errors
 └── packages/
     └── shared/             # Types shared by app and API
 ```

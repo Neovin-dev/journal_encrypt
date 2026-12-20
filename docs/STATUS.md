@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-06
+**Last updated:** 2026-12-20
 **Current phase:** 1 (Foundation), in progress
 
 ## Where things stand
@@ -19,11 +19,14 @@
   `createApp({ pool })`, routes under `/api`, graceful shutdown. Checked live.
 - Task 6 setup done (D-023): dbmate installed, `db:new` / `db:up` / `db:down` /
   `db:status` scripts, migrations in `apps/server/db/migrations`.
+- Task 6 done: first migration works up, down and up again.
+- Task 7 done: `GET /api/health` asks the database; 200 or 503, tested live.
 
 ## Next step
 
-Task 6: write the first migration yourself (`pnpm db:new <name>`), then prove `db:up`
-and `db:down` both work. Then task 7: make `routes/health.ts` query the database.
+Task 8: create `packages/shared` with the health response type and use it in the server
+(plan in the phase file). Before Phase 3, remove the practice tables `client` and
+`client_details`. Root `package.json` has `dev:server` and `db:*` shortcuts.
 A new database password is deferred until before deploy.
 
 ## Blockers and known issues

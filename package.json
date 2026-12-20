@@ -6,7 +6,12 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "typecheck": "pnpm -r typecheck"
+    "typecheck": "pnpm -r typecheck",
+    "dev:server": "pnpm --filter @journal_app/server dev",
+    "db:new": "pnpm --filter @journal_app/server db:new",
+    "db:up": "pnpm --filter @journal_app/server db:up",
+    "db:down": "pnpm --filter @journal_app/server db:down",
+    "db:status": "pnpm --filter @journal_app/server db:status"
   },
   "keywords": [],
   "author": "",
