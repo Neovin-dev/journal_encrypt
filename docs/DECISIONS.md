@@ -159,6 +159,14 @@ Migrations hold only the table shape (`CREATE`/`ALTER`/`DROP`), never queries.
 table of contents for the API.
 **Rejected:** handlers inside the route files (fewer files, but paths and logic mixed).
 
+### D-025: `packages/shared` holds API types only, used as source (2026-12-20)
+One file per feature, re-exported from `src/index.ts`. Only request and response types go
+there; database row types stay in the server and component props in the app. There is no
+build step: `exports` points at the `.ts` file.
+**Why:** type imports disappear before the code runs, so nothing needs compiling.
+**Rejected:** a compiled package (extra build step for no gain yet). Revisit if `shared`
+ever exports code that runs, such as validation schemas.
+
 ## Open
 
 | # | Question | Needed by |

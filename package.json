@@ -11,7 +11,8 @@
     "db:new": "pnpm --filter @journal_app/server db:new",
     "db:up": "pnpm --filter @journal_app/server db:up",
     "db:down": "pnpm --filter @journal_app/server db:down",
-    "db:status": "pnpm --filter @journal_app/server db:status"
+    "db:status": "pnpm --filter @journal_app/server db:status",
+    "dev:mobile": "pnpm --filter @journal_app/mobile start"
   },
   "keywords": [],
   "author": "",

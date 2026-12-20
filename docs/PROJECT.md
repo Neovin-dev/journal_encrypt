@@ -89,8 +89,8 @@ journal_app/
 ├── docker-compose.yml      # Postgres for local development
 ├── apps/
 │   ├── mobile/             # Expo app
-│   │   ├── app/            # Screens (Expo Router: one file per route)
 │   │   └── src/
+│   │       ├── app/        # Screens (Expo Router: one file per route)
 │   │       ├── db/         # SQLite schema and queries
 │   │       ├── crypto/     # Key derivation and encryption
 │   │       ├── sync/       # Push/pull and conflict handling

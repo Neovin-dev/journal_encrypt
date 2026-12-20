@@ -29,7 +29,7 @@ and the app on your phone can reach the API, which can reach the database. No fe
       prove up and down both work (yours). The real tables are designed in Phase 3.
 - [x] 7. **Health check:** `GET /api/health` returns OK only if a test query to the
       database succeeds.
-- [ ] 8. **Shared package:** `packages/shared` exporting the health response type, imported
+- [x] 8. **Shared package:** `packages/shared` exporting the health response type, imported
       by the API.
 - [ ] 9. **Mobile skeleton:** an Expo TypeScript app (with Expo Router) in `apps/mobile`
       that calls `/api/health` and shows the result, using the shared type.
@@ -161,18 +161,24 @@ re-tested the same day, including a hanging database (503 after 2 seconds):
 
 ### Plan, 2026-12-20: shared package (task 8)
 
-Proposed: types only, consumed as `.ts` source, no build step. Type-only imports are erased
+Accepted and done (D-025): types only, consumed as `.ts` source, no build step. Type-only imports are erased
 before running, so production `node dist/...` never needs the package. Revisit if `shared`
 ever exports real code (e.g. validation schemas), which would need compiling or bundling.
+
+### Setup facts for task 9 (checked 2026-12-20)
+
+- Expo SDK 58 is the current release, and expo.dev/go lists it as the latest for Expo Go.
+  Create the app with `--template default@sdk-58` so the version is fixed.
+- The template keeps screens in `src/app/` (not `app/`), and has a `reset-project` script
+  that clears the example screens.
+- It brings TypeScript 6 for `apps/mobile`; the root and server stay on 7. pnpm keeps them
+  apart. Adding our `tsconfig.base.json` to the app waits until the example code is gone.
+- React 19.3.0 and React Native 0.88.2; only one copy of each may exist.
 
 ### Remaining steps and why (2026-12-20)
 
 | Step | Why it is needed |
 |---|---|
-| 8.1 Config files for `packages/shared` | Makes the folder a package that others can import |
-| 8.2 `HealthResponse` type | One definition of the answer, so server and app cannot drift apart |
-| 8.3 Use it in the health controller | The type only protects code that uses it |
-| 9.1 Create the Expo app | The starting project: navigation, bundler, TypeScript |
 | 9.2 Open it in Expo Go | Proves phone and PC can talk before any of our code is involved |
 | 9.3 Configure the server address | `localhost` on the phone is the phone; the PC address changes, so it is a setting |
 | 9.4 Call `/api/health` | First full trip: phone, server, database |

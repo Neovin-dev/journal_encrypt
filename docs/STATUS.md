@@ -11,7 +11,7 @@
 - Git repository started fresh (D-007), remote set to a new GitHub repo (D-019).
 - Tasks 1–2 done: workspace root with pnpm pinned, `pnpm-workspace.yaml`, TypeScript 7 at
   the root, and a shared `tsconfig.base.json` with only environment-independent options.
-  Empty `apps/mobile`, `apps/server` and `packages/shared` folders. No app code yet.
+  `apps/mobile` holds the untouched Expo starter app.
 - The API is an ES module package (D-020).
 - Task 3 done: Postgres 17 in Docker on `127.0.0.1:5433`, credentials from `.env`.
 - Task 4 done: Express 5 server in `apps/server` (`app.ts` + `index.ts`), port 3000.
@@ -21,11 +21,12 @@
   `db:status` scripts, migrations in `apps/server/db/migrations`.
 - Task 6 done: first migration works up, down and up again.
 - Task 7 done: `GET /api/health` asks the database; 200 or 503, tested live.
+- Task 8 done: `packages/shared` exports `HealthResponse`, used by the health controller.
 
 ## Next step
 
-Task 8: create `packages/shared` with the health response type and use it in the server
-(plan in the phase file). Before Phase 3, remove the practice tables `client` and
+Task 9, step 9.2: open the starter app in Expo Go on the phone (9.1 is done: Expo SDK 58 app
+in `apps/mobile`, one React version). Before Phase 3, remove the practice tables `client` and
 `client_details`. Root `package.json` has `dev:server` and `db:*` shortcuts.
 A new database password is deferred until before deploy.
 
