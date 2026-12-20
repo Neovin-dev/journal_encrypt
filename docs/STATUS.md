@@ -11,7 +11,7 @@
 - Git repository started fresh (D-007), remote set to a new GitHub repo (D-019).
 - Tasks 1–2 done: workspace root with pnpm pinned, `pnpm-workspace.yaml`, TypeScript 7 at
   the root, and a shared `tsconfig.base.json` with only environment-independent options.
-  `apps/mobile` holds the untouched Expo starter app.
+  `apps/mobile` holds a blank Expo app (starter code removed, D-026).
 - The API is an ES module package (D-020).
 - Task 3 done: Postgres 17 in Docker on `127.0.0.1:5433`, credentials from `.env`.
 - Task 4 done: Express 5 server in `apps/server` (`app.ts` + `index.ts`), port 3000.
@@ -25,9 +25,9 @@
 
 ## Next step
 
-Task 9, step 9.2: open the starter app in Expo Go on the phone (9.1 is done: Expo SDK 58 app
-in `apps/mobile`, one React version). Before Phase 3, remove the practice tables `client` and
-`client_details`. Root `package.json` has `dev:server` and `db:*` shortcuts.
+Task 9, step 9.2b: first React lesson on the blank screen. Then 9.3: give the app the server
+address (not started). 9.1 and 9.2 are done: the Expo SDK 58 app runs on the phone. Before Phase 3, remove the practice tables `client` and
+`client_details`. Root `package.json` has `dev:server`, `dev:mobile` and `db:*` shortcuts.
 A new database password is deferred until before deploy.
 
 ## Blockers and known issues

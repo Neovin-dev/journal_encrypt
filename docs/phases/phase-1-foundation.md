@@ -169,17 +169,18 @@ ever exports real code (e.g. validation schemas), which would need compiling or 
 
 - Expo SDK 58 is the current release, and expo.dev/go lists it as the latest for Expo Go.
   Create the app with `--template default@sdk-58` so the version is fixed.
-- The template keeps screens in `src/app/` (not `app/`), and has a `reset-project` script
-  that clears the example screens.
+- Screens live in `src/app/` (not `app/`). The example code was removed on 2026-12-20
+  (D-026); `src/app/index.tsx` and `src/app/_layout.tsx` are the only source files. Type
+  check and an Android bundle both pass.
 - It brings TypeScript 6 for `apps/mobile`; the root and server stay on 7. pnpm keeps them
-  apart. Adding our `tsconfig.base.json` to the app waits until the example code is gone.
+  apart. The app doesn't use our `tsconfig.base.json` yet.
 - React 19.3.0 and React Native 0.88.2; only one copy of each may exist.
 
 ### Remaining steps and why (2026-12-20)
 
 | Step | Why it is needed |
 |---|---|
-| 9.2 Open it in Expo Go | Proves phone and PC can talk before any of our code is involved |
+| 9.2b Read and change the blank screen | Learn components, JSX and styles before adding data to them |
 | 9.3 Configure the server address | `localhost` on the phone is the phone; the PC address changes, so it is a setting |
 | 9.4 Call `/api/health` | First full trip: phone, server, database |
 | 9.5 Show every state | Networks fail; the user must see what is happening |

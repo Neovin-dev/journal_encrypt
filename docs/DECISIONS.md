@@ -167,6 +167,13 @@ build step: `exports` points at the `.ts` file.
 **Rejected:** a compiled package (extra build step for no gain yet). Revisit if `shared`
 ever exports code that runs, such as validation schemas.
 
+### D-026: React tasks get extensive teaching; starter code removed (2026-12-20)
+Every `apps/mobile` task starts with the need, the required pieces, the concept and the
+syntax, then a step-by-step guide (rules in `CLAUDE.md`). At the developer's request,
+Claude also ran Expo's `reset-project` script once, leaving one blank screen and a root
+layout. **Why:** React is new to the developer, and an empty app means every line in it is
+one they wrote or had explained.
+
 ## Open
 
 | # | Question | Needed by |

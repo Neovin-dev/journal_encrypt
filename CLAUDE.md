@@ -39,6 +39,25 @@ The developer learns by discovering, so each task is presented in this order:
 
 Setup snippets (allowed in full, see below) go inside the relevant step.
 
+## React and React Native tasks: teach extensively
+
+The developer is new to React's syntax and concepts. Every task in `apps/mobile` starts
+with teaching, before any steps:
+
+1. **The need:** what problem this code solves in the app, and what goes wrong without it.
+2. **What is required:** the pieces the task needs (files, components, hooks, props) and
+   the job of each one.
+3. **The concept:** each new React idea in simple words, next to its Vue equivalent, and
+   where the two differ.
+4. **The syntax:** a tiny generic example for each new piece of syntax, explained line by
+   line. Never assume React syntax is already known; never use the task's own solution.
+5. **Step-by-step guide:** small steps. Each says what to do, why, in which file, and how
+   to check it on the phone.
+
+Introduce one or two new concepts per task; split the task if it needs more. After each
+task, review the code and ask one or two short questions to check understanding. The
+developer still writes the code.
+
 ## Setup and configuration: full guidance allowed
 
 Tooling setup is grunt work, not the learning goal. For it, Claude gives complete,

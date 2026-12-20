@@ -277,6 +277,21 @@ arrays matter.
 with flexbox only (column by default), all text inside `<Text>`, device APIs instead of
 browser APIs.
 
+### Components, JSX and styles (2026-12-20)
+
+**The idea:** a component is a function that returns what to show. There is no separate
+template; the markup (JSX) is written inside the function.
+
+- The name starts with a capital letter; lowercase tags are treated as built-in elements.
+- `{ }` in JSX holds any JavaScript expression. It replaces both `{{ }}` and `:prop`.
+- A component returns one outer element; `<>...</>` groups several without adding one.
+- Styles are objects from `StyleSheet.create`, passed with `style={styles.name}`. There
+  are no CSS classes, and styles don't pass from a `View` down to the `Text` inside it.
+- In Expo Router each file in `src/app/` is a screen, and its default export is what is
+  shown. `_layout.tsx` wraps the screens, like a Nuxt layout.
+
+**In this repo:** `apps/mobile/src/app/index.tsx` and `_layout.tsx`.
+
 ---
 
 ## Working with Claude across sessions
