@@ -115,6 +115,26 @@ completely separate step.
 
 ---
 
+### Types vs runtime validation (2026-12-28)
+
+**The idea:** TypeScript checks our code before it runs, then disappears. It can't check
+data that arrives while the app is running. Validate at the **boundary**, where outside data
+enters, and trust the types after that.
+
+| Data | Check at runtime? |
+|---|---|
+| Values typed in our own files (sample entries) | No, TypeScript is enough |
+| Our own SQLite rows | Light: convert each row to an `Entry` in one place |
+| What a user types in a form | Yes |
+| Requests reaching the server | Yes, always: anyone can call it |
+| Server responses, decrypted or restored entries | Yes |
+
+- Zod describes a shape once and gives both the runtime check and the TypeScript type.
+- **Dates are a gap in the types:** `new Date("abc")` is still a `Date`, but an invalid one.
+  Test it with `Number.isNaN(date.getTime())`.
+- `new Date(2026, 11, 28)` is 28 December: months start at 0. Too-large days roll over
+  silently, so `new Date(2026, 1, 31)` becomes 3 March.
+
 ## Docker and networking
 
 ### Port mapping `HOST:CONTAINER` (2026-11-29)
@@ -398,6 +418,18 @@ everything the parent wrote as attributes. Vue's match is `defineProps`.
   its own value and passes the new one.
 - Unlike Vue, taking props out of the object is safe: the function runs again with new
   values on every render, so there is no reactivity to lose.
+
+### Lists, children and conditional rendering (2026-12-27)
+
+- **Lists:** `{items.map((item) => <Row key={item.id} />)}` replaces `v-for`. JSX can hold an
+  array of elements, so plain JavaScript `map` is enough.
+- **`key`** goes on the outermost element inside `map`. Use the item's id, not the index:
+  with an index, deleting the first item makes React match the wrong rows.
+- **`children`** is the prop holding whatever is written between a component's tags, like
+  Vue's default `<slot />`. Its type is `ReactNode`.
+- **Conditions:** `cond ? <A /> : <B />` replaces `v-if` / `v-else`; `cond && <A />` replaces a
+  lone `v-if`. With `&&`, use a real boolean: `items.length && ...` gives `0` when empty,
+  and React Native crashes on a bare number outside `<Text>`.
 
 ### Styling in React Native vs CSS (2026-12-27)
 

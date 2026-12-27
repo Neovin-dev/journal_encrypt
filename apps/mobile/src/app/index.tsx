@@ -6,6 +6,7 @@ import { EntryCard } from "@/components/entry-card";
 import { HomeHeader } from "@/components/home-header";
 import { RevisitCard } from "@/components/revisit-card";
 import { colors } from "@/constants/theme";
+import { entries } from "@/data/sample-entries";
 
 export default function HomeScreen() {
   return (
@@ -13,46 +14,30 @@ export default function HomeScreen() {
       <HomeHeader />
 
       <ScrollView contentContainerStyle={styles.timeline}>
-        <View style={styles.row}>
-          <View style={styles.rail}>
-            <View style={styles.dotToday}>
-              <View style={styles.dotTodayInner} />
+        {entries.map((entry) => (
+          <View key={entry.id} style={styles.row}>
+            <View style={styles.rail}>
+              {entry.id === 1 ? (
+                <View style={styles.dotToday}>
+                  <View style={styles.dotTodayInner} />
+                </View>
+              ) : (
+                <View style={styles.dot} />
+              )}
+              <View style={styles.line}>
+                <View style={styles.lineDashes} />
+              </View>
             </View>
-            <View style={styles.line}>
-              <View style={styles.lineDashes} />
-            </View>
-          </View>
-          <View style={styles.content}>
-            <Text style={styles.label}>TODAY · DAY 42</Text>
-            <EntryCard />
-          </View>
-        </View>
-
-        <View style={styles.row}>
-          <View style={styles.rail}>
-            <View style={styles.dot} />
-            <View style={styles.line}>
-              <View style={styles.lineDashes} />
-            </View>
-          </View>
-          <View style={styles.content}>
-            <Text style={styles.label}>REVISIT · FROM 30 DAYS AGO</Text>
-            <RevisitCard />
-          </View>
-        </View>
-
-        <View style={styles.row}>
-          <View style={styles.rail}>
-            <View style={styles.dot} />
-            <View style={styles.line}>
-              <View style={styles.lineDashes} />
+            <View style={styles.content}>
+              <Text style={styles.label}>TODAY · DAY 42</Text>
+              <EntryCard
+                time="10:12:23"
+                title="Long walk after work"
+                body="whatever it takes to have this shit done"
+              />
             </View>
           </View>
-          <View style={styles.content}>
-            <Text style={styles.label}>YESTERDAY · DAY 41</Text>
-            <EntryCard />
-          </View>
-        </View>
+        ))}
       </ScrollView>
 
       <BottomBar />

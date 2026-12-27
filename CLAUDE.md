@@ -55,8 +55,10 @@ with teaching, before any steps:
 5. **Step-by-step guide:** small steps. Each says what to do, why, in which file, and how
    to check it on the phone.
 
-Introduce one or two new concepts per task; split the task if it needs more. After each
-task, review the code and ask one or two short questions to check understanding. The
+**Task size:** one task is one complete piece of the app (a whole file, or one feature from
+start to finish), not a single small edit. Teach all the concepts it needs first, then give
+the whole task as a list of parts; the developer works through it without stopping for
+approval between parts. Split only when a task mixes unrelated features. After each task, review the code and ask one or two short questions to check understanding. The
 developer still writes the code.
 
 ## Markup and styles in the mobile app: Claude writes them

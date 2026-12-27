@@ -204,5 +204,6 @@ files, never the whole Drive.
 | O-2 | Server-side hashing of the login key: Argon2id or bcrypt? | Phase 3 |
 | O-4 | Crypto library for React Native (e.g. libsodium bindings) and key-derivation settings | Phase 3 |
 | O-9 | Auth tokens: short-lived access token + refresh token, or long-lived session token? | Phase 3 |
+| O-12 | Runtime validation library (proposed: Zod), and whether schemas live in `packages/shared` (would change D-025) | Phase 3 |
 | O-5 | Hosting for the API: Fly.io, Railway or a VPS? | Phase 7 |
 | O-10 | Object storage for photos and videos | Phase 8 |

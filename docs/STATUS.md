@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-27
+**Last updated:** 2026-12-28
 **Current phase:** 1 (Foundation), in progress
 
 ## Where things stand
@@ -26,8 +26,9 @@
 
 ## Next step
 
-Task 9, step 9.2b: the developer gives `EntryCard` props (first React lesson). Then 9.3: give
-the app the server address (not started). 9.1 and 9.2 are done. Before Phase 3, remove the practice tables `client` and
+Task 9, step 9.2c: the developer builds the timeline from an array of entries (plan in the
+phase file). Then 9.3: give the app the server address (not started). 9.1, 9.2 and the
+`EntryCard` props (9.2b) are done. Before Phase 3, remove the practice tables `client` and
 `client_details`. Root `package.json` has `dev:server`, `dev:mobile` and `db:*` shortcuts.
 A new database password is deferred until before deploy.
 

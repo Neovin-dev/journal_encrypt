@@ -3,11 +3,17 @@ import { StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/constants/theme";
 
-export function EntryCard() {
+type EntryCardProps = {
+  time: string;
+  title: string;
+  body: string;
+};
+
+export function EntryCard({ time, title, body }: EntryCardProps) {
   return (
     <View style={styles.card}>
       <View style={styles.topRow}>
-        <Text style={styles.meta}>23:58</Text>
+        <Text style={styles.meta}>{time}</Text>
         <View style={styles.encrypted}>
           <SymbolView
             name={{ android: "lock", web: "lock" }}
@@ -18,10 +24,8 @@ export function EntryCard() {
         </View>
       </View>
 
-      <Text style={styles.title}>Shipped the router today.</Text>
-      <Text style={styles.body}>
-        Felt good to see it actually work. Note to self: sleep before midnight for once.
-      </Text>
+      <Text style={styles.title}>{title}</Text>
+      <Text style={styles.body}>{body}</Text>
 
       <View style={styles.tags}>
         <View style={[styles.tag, styles.tagAccent]}>
