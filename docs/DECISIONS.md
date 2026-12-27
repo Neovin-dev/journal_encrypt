@@ -174,6 +174,29 @@ Claude also ran Expo's `reset-project` script once, leaving one blank screen and
 layout. **Why:** React is new to the developer, and an empty app means every line in it is
 one they wrote or had explained.
 
+### D-027: The app is called Moments (2026-12-21)
+The name shown to users is **Moments** (`name`, `slug` and `scheme` in `app.json`). The
+repository folder, the `@journal_app/*` package names and the database keep their names.
+**Why:** those are internal, and renaming them changes many files for no benefit.
+
+### D-028: Claude writes static markup and styles (2026-12-21), refines D-001
+Claude writes the look of the mobile app; the developer writes all React logic (props,
+state, effects, handlers, lists, navigation, data). **Why:** the developer already knows
+HTML and CSS and wants to spend the time on React fundamentals.
+
+### D-029: The phone holds the real data, like WhatsApp (2026-12-27), confirms D-009
+The app always reads and writes its own SQLite database. Anything outside the phone is only
+an encrypted copy. **Consequence:** the code that sends copies must not care where they go,
+so a second place (D-030) can be added without touching the rest of the app.
+
+### D-030: Google Drive is an optional encrypted backup (2026-12-27), answers O-11
+Users can turn on a backup of their entries to their own Google Drive and restore from it.
+Our server stays the way to sync between phones. Built after sync works (listed in Phase 9).
+**Why:** users own a copy that outlives our server, for a small amount of work.
+**Rejected:** Drive replacing the server (Drive stores files, so sync would be written twice).
+**Rules:** encrypt on the phone before uploading; ask Google only for access to the app's own
+files, never the whole Drive.
+
 ## Open
 
 | # | Question | Needed by |

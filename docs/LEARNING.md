@@ -173,6 +173,58 @@ inherited from whatever started it.
 
 ---
 
+## App architecture
+
+### Local-first (2026-12-21)
+
+**The idea:** the phone's own database is the real copy of the data. The app reads and
+writes there, so it works the same with or without internet. The server keeps a copy for
+backup and for other devices, and syncs in the background.
+
+| | Server-first (most apps) | Local-first (Moments) |
+|---|---|---|
+| Where the data lives | On the server | On the phone (SQLite) |
+| Saving an entry | Send it, wait for the answer | Write it to the phone at once |
+| No internet | Error or spinner | Works normally |
+| What the server does | Stores and checks everything | Backup and sync |
+
+**Why Moments uses it:** writing feels instant, it works anywhere, and it fits end-to-end
+encryption: the phone has the plain text, so only it can encrypt, and the server only ever
+gets encrypted copies (D-002, D-009).
+
+**The hard parts:**
+- **Sync:** each device must find out what changed since it last asked (Phase 5).
+- **Conflicts:** the same entry edited on two offline phones; Moments keeps both (D-012).
+- **Deletes:** a deleted entry is kept as a "tombstone" so other devices learn about it.
+- **IDs:** made on the phone as UUIDs, because the server isn't there to count.
+
+**Phase order follows from it:** Phase 2 builds the app on the phone alone; the server's
+real work starts with accounts (Phase 3) and sync (Phase 5).
+
+**Compared with WhatsApp (2026-12-27):** also stores messages on the phone and encrypts end
+to end. Its server mostly passes messages on and deletes them once delivered; the backup is
+a separate copy in Google Drive or iCloud. The Moments server keeps the encrypted entries,
+because it is also the backup.
+
+### Storage on the phone (2026-12-27)
+
+| Kind | Example | Good for | In Moments |
+|---|---|---|---|
+| Key-value | AsyncStorage, MMKV | small settings | theme, last filter |
+| Secure key-value | Expo SecureStore | small secrets | keys and tokens |
+| Database | SQLite (`expo-sqlite`) | many records, searching, sorting | entries |
+| Files | `expo-file-system` | big things | photos and videos (Phase 8) |
+
+- SQLite is a library inside the app that reads and writes one file. There is no server, port,
+  user or password, unlike Postgres.
+- The file sits in the app's private folder. The path differs between phones and between
+  Android and iOS, but `expo-sqlite` finds it from a file name; the SQL is the same.
+- Other apps can't open the folder. Uninstalling the app or clearing its data deletes it.
+- What does vary: the app's version. An old install has old tables, so the app itself must
+  run migrations when it opens.
+- To check in Phase 4: Android can include app data in the phone's own Google backup, so
+  entries should be encrypted in the file, or that backup turned off.
+
 ## Backend structure
 
 ### Tables vs queries: the server's layers (2026-12-06)
@@ -291,6 +343,75 @@ template; the markup (JSX) is written inside the function.
   shown. `_layout.tsx` wraps the screens, like a Nuxt layout.
 
 **In this repo:** `apps/mobile/src/app/index.tsx` and `_layout.tsx`.
+
+### How the mobile app starts (2026-12-21)
+
+1. `package.json` has `"main": "expo-router/entry"`: Expo Router starts the app, so there
+   is no `main.ts` / `createApp().mount()` of our own.
+2. Expo Router reads the file names in `src/app/` and makes one route per file.
+3. It shows `_layout.tsx` first. This is the frame around the screens, not a screen itself.
+4. The layout returns `<Stack />`, which shows the current screen. Screens pile up like
+   cards: opening one puts it on top, going back removes it. Vue's nearest match is
+   `<router-view />`, but the screens underneath stay alive.
+5. The first screen is `index.tsx` (the path `/`).
+
+The layout is the place for things every screen shares: headers, theme, later the login check.
+
+**Different layouts for different screens:** a `_layout.tsx` covers its own folder and the
+folders inside it. Give a group of screens its own folder and layout to change their frame;
+the root layout still wraps it. A folder name in brackets, like `(auth)`, groups screens
+without adding to the path. To change only one screen's title or hide its top bar, use that
+screen's `options` in the layout instead of a new layout.
+
+### Tags used on the home screen (2026-12-21)
+
+| Tag | From | Web match |
+|---|---|---|
+| `View` | react-native | `<div>`, always a flex column |
+| `Text` | react-native | `<p>` / `<span>`; all text must be in one |
+| `Pressable` | react-native | `<button>` without any default look |
+| `ScrollView` | react-native | a `<div>` with `overflow: auto`; a `View` never scrolls |
+| `SafeAreaView` | react-native-safe-area-context | a `<div>` padded away from the camera and system bars |
+| `SymbolView` | expo-symbols | an icon |
+| `StatusBar` | expo-status-bar | none; sets the colour of the phone's clock and battery icons |
+| `Stack` | expo-router | `<router-view />` |
+| `<>...</>` | React | Vue's multiple root elements; groups without adding a box |
+
+- `style={[a, b]}` combines styles; the later one wins, like two CSS classes.
+- A `ScrollView` has two styles: `style` for the window, `contentContainerStyle` for the
+  content that moves inside it.
+- `@/` in an import means `apps/mobile/src/`.
+- Screens go in `src/app/`; pieces of screens go in `src/components/`, because every file in
+  `src/app/` becomes a route.
+
+### Props (2026-12-27)
+
+**The idea:** a component is a function, and props are its one argument: an object holding
+everything the parent wrote as attributes. Vue's match is `defineProps`.
+
+- `<Greeting name="Sam" age={20} />` calls `Greeting({ name: "Sam", age: 20 })`.
+- Text can use quotes; every other value (number, boolean, object, variable) needs `{ }`.
+- `function Greeting({ name }: GreetingProps)` takes `name` out of the object. The type
+  describes the whole object, so it goes after the closing brace.
+- `name?: string` makes a prop optional; a default is written `{ name = "Guest" }`.
+- Props go one way, parent to child, and are read-only. To change one, the parent changes
+  its own value and passes the new one.
+- Unlike Vue, taking props out of the object is safe: the function runs again with new
+  values on every render, so there is no reactivity to lose.
+
+### Styling in React Native vs CSS (2026-12-27)
+
+- **No selectors, nesting or cascade.** Every element gets its own `style`; a parent can't
+  style its children. Order in the `style={[a, b]}` array replaces specificity.
+- **No inheritance from `View` to `Text`.** Only a `Text` inside a `Text` inherits.
+- **Avoiding repetition:** shared values in `theme.ts`, and small reusable components (for
+  example one text component with a few variants) instead of shared classes.
+- **Different defaults:** every `View` is a flex column, `flexShrink` is 0, sizes include
+  padding and border.
+- **Different values:** numbers without `px`; `lineHeight` is a size, not a multiplier;
+  `paddingHorizontal` / `paddingVertical` instead of `padding: 10px 20px`.
+- **Missing:** `:hover`, `::before`, media queries. Use `Pressable`'s pressed state, an extra
+  `View`, and `useWindowDimensions`.
 
 ---
 

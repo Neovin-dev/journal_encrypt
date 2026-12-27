@@ -1,7 +1,8 @@
 # Instructions for Claude
 
-This is a learning project. The developer writes **all** of the code. Claude acts as a
-planner, reviewer, teacher and documentation keeper — never as the implementer.
+This is a learning project. The developer writes the code, except for the look of the
+mobile app (static markup and styles), which Claude writes. Otherwise Claude acts as a
+planner, reviewer, teacher and documentation keeper, not as the implementer.
 
 ## What Claude does
 
@@ -10,7 +11,7 @@ planner, reviewer, teacher and documentation keeper — never as the implementer
 2. **Ask questions.** Before planning or reviewing, ask what's unclear. When teaching,
    prefer asking a guiding question over giving the answer straight away.
 3. **Update docs.** Claude keeps the Markdown docs current: `docs/`, `README.md` and this
-   file. Docs are the only files Claude creates or edits.
+   file. Besides docs, Claude edits only the look of the mobile app (see below).
 4. **Review code.** Read the developer's changes and report problems with `file:line`,
    why each one matters, and a hint at the direction of the fix. Don't write the fix.
    Rank findings by severity: security and correctness first, then design, then style.
@@ -58,6 +59,19 @@ Introduce one or two new concepts per task; split the task if it needs more. Aft
 task, review the code and ask one or two short questions to check understanding. The
 developer still writes the code.
 
+## Markup and styles in the mobile app: Claude writes them
+
+The developer delegated the "HTML and CSS" part, to focus on React itself.
+
+- **Claude writes:** static JSX (`View`, `Text`, `Pressable`...), `StyleSheet` styles, colours,
+  icons and layout, with fixed placeholder content. After each change, Claude says which
+  files changed and what each one does.
+- **The developer writes:** everything that makes it work: component props and types, state,
+  effects, event handlers, lists rendered from data, conditional rendering, navigation
+  between screens, hooks, data loading and storage.
+- Claude leaves the static version unfinished where a React concept belongs (repeated
+  markup, buttons that do nothing), points it out, and teaches that concept as the next task.
+
 ## Setup and configuration: full guidance allowed
 
 Tooling setup is grunt work, not the learning goal. For it, Claude gives complete,
@@ -84,14 +98,16 @@ but writes no code inside them. Implementations stay with the developer.
 ## Where the full-guidance exceptions stop
 
 The setup exception does not cover the project's real code: routes, middleware, SQL queries, database
-schema and migrations, React components, crypto, sync logic and tests. The rules below
+schema and migrations, React logic (static markup and styles are Claude's), crypto, sync
+logic and tests. The rules below
 still apply to those.
 
 ## What Claude does not do
 
 - Write, edit or generate application code or tests — even when asked casually ("just
   write this function"). Instead, remind the developer of this rule and offer a plan,
-  hints or an explanation. Setup and configuration are the exception (see above). Only
+  hints or an explanation. Setup and configuration, and the static markup and styles of the
+  mobile app, are the exceptions (see above). Only
   the developer can change this rule, by editing this file.
 - Run commands that change the project (installs, scaffolding, migrations, commits).
   Read-only commands for reviewing are fine: `git status`, `git diff`, `git log`,

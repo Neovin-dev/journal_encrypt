@@ -1,8 +1,8 @@
-# Journal App: Scope and Setup
+# Moments: Scope and Setup
 
 ## 1. What we're building
 
-A **mobile journal app with zero-knowledge, end-to-end encryption**, built **local-first**.
+**Moments** is a **mobile journal app with zero-knowledge, end-to-end encryption**, built **local-first**.
 Entries live on the phone and work offline. They are encrypted on the device before they
 are synced, so the server only stores encrypted blobs. Even someone with full database
 access (a leak, a curious admin) can't read them.
@@ -56,7 +56,8 @@ The current phase and progress live in `STATUS.md`; each phase's detailed plan l
 6. **Tests, CI and threat model:** fill test gaps, GitHub Actions for lint, typecheck and tests, write the threat model. (Tests are written in every phase; this phase makes them complete.)
 7. **Ship:** deploy the API with HTTPS and backups, build an Android release with EAS, README with screenshots or a demo video.
 8. **Richer content:** moods and tags, a rich text editor, encrypted photos and videos (object storage, uploads, thumbnails).
-9. **Stretch:** on-device search, streaks and mood charts, export, reminders.
+9. **Stretch:** optional encrypted backup to the user's Google Drive (D-030), on-device
+   search, streaks and mood charts, export, reminders.
 
 ## 4. Tech stack
 
@@ -76,7 +77,7 @@ The current phase and progress live in `STATUS.md`; each phase's detailed plan l
 
 ```
 journal_app/
-├── CLAUDE.md               # Rules for Claude (mentor only, no code)
+├── CLAUDE.md               # Rules for Claude (mentor; writes only markup and styles)
 ├── docs/                   # Project docs, kept up to date by Claude
 │   ├── PROJECT.md          # Scope, goals, phases, stack, setup (this file)
 │   ├── STATUS.md           # Current phase, progress, next step
@@ -91,6 +92,8 @@ journal_app/
 │   ├── mobile/             # Expo app
 │   │   └── src/
 │   │       ├── app/        # Screens (Expo Router: one file per route)
+│   │       ├── components/ # Pieces used by screens (cards, header, bottom bar)
+│   │       ├── constants/  # Shared values such as colours (theme.ts)
 │   │       ├── db/         # SQLite schema and queries
 │   │       ├── crypto/     # Key derivation and encryption
 │   │       ├── sync/       # Push/pull and conflict handling
@@ -140,8 +143,9 @@ You'll do these steps yourself as part of Phase 1; ask Claude about any step you
 
 ## 7. How we work
 
-- **You write all the code.** Claude plans, asks questions, reviews your changes, explains
-  concepts and keeps these docs current (see `CLAUDE.md`).
+- **You write the code**, except the static markup and styles of the mobile app, which Claude
+  writes (D-028). Claude also plans, asks questions, reviews your changes, explains concepts
+  and keeps these docs current (see `CLAUDE.md`).
 - Before starting a phase, ask Claude for its plan (it goes in `phases/`). When you're done, ask for a review.
 - Commit small and often, with messages that say what changed and why.
 

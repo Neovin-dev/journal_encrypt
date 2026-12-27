@@ -170,17 +170,28 @@ ever exports real code (e.g. validation schemas), which would need compiling or 
 - Expo SDK 58 is the current release, and expo.dev/go lists it as the latest for Expo Go.
   Create the app with `--template default@sdk-58` so the version is fixed.
 - Screens live in `src/app/` (not `app/`). The example code was removed on 2026-12-20
-  (D-026); `src/app/index.tsx` and `src/app/_layout.tsx` are the only source files. Type
-  check and an Android bundle both pass.
+  (D-026); the current files are listed under "Static home screen" below.
 - It brings TypeScript 6 for `apps/mobile`; the root and server stay on 7. pnpm keeps them
   apart. The app doesn't use our `tsconfig.base.json` yet.
 - React 19.3.0 and React Native 0.88.2; only one copy of each may exist.
+
+### Static home screen, 2026-12-21 (written by Claude, D-028)
+
+Built from the developer's design, with fixed placeholder content and no logic:
+`src/app/index.tsx` (timeline), `src/components/` (`home-header`, `entry-card`,
+`revisit-card`, `bottom-bar`) and `src/constants/theme.ts` (colours). Type check and Android
+bundle pass; the look was checked in a browser at phone size, not yet on the phone.
+
+- It uses the phone's own font. The design's font needs extra packages; add later.
+- The "encrypted" label is only a placeholder until Phase 4.
+- Left for the developer: `EntryCard` props, a list from data (the timeline rows repeat),
+  chip selection, card flip, and what the buttons do.
 
 ### Remaining steps and why (2026-12-20)
 
 | Step | Why it is needed |
 |---|---|
-| 9.2b Read and change the blank screen | Learn components, JSX and styles before adding data to them |
+| 9.2b Give `EntryCard` props | Both cards show the same text, because it is fixed inside the component |
 | 9.3 Configure the server address | `localhost` on the phone is the phone; the PC address changes, so it is a setting |
 | 9.4 Call `/api/health` | First full trip: phone, server, database |
 | 9.5 Show every state | Networks fail; the user must see what is happening |
