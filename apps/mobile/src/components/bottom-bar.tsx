@@ -1,3 +1,4 @@
+import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
 import { Pressable, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
@@ -22,7 +23,12 @@ export function BottomBar() {
         />
       </Pressable>
 
-      <Pressable style={styles.add} accessibilityRole="button" accessibilityLabel="New moment">
+      <Pressable
+        style={styles.add}
+        accessibilityRole="button"
+        accessibilityLabel="New moment"
+        onPress={() => router.push("/new-moment")}
+      >
         <SymbolView name={{ android: "add", web: "add" }} size={28} tintColor={colors.surface} />
       </Pressable>
 

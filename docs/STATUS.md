@@ -11,8 +11,8 @@
 - Git repository started fresh (D-007), remote set to a new GitHub repo (D-019).
 - Tasks 1–2 done: workspace root with pnpm pinned, `pnpm-workspace.yaml`, TypeScript 7 at
   the root, and a shared `tsconfig.base.json` with only environment-independent options.
-  `apps/mobile` holds the Expo app, named Moments (D-027), with a static home screen
-  written by Claude (D-028): no state, data or working buttons yet.
+  `apps/mobile` holds the Expo app, named Moments (D-027), with a home
+  screen that draws sample entries from an array: no state, storage or working buttons yet.
 - The API is an ES module package (D-020).
 - Task 3 done: Postgres 17 in Docker on `127.0.0.1:5433`, credentials from `.env`.
 - Task 4 done: Express 5 server in `apps/server` (`app.ts` + `index.ts`), port 3000.
@@ -26,9 +26,10 @@
 
 ## Next step
 
-Task 9, step 9.2c: the developer builds the timeline from an array of entries (plan in the
-phase file). Then 9.3: give the app the server address (not started). 9.1, 9.2 and the
-`EntryCard` props (9.2b) are done. Before Phase 3, remove the practice tables `client` and
+Ahead of Phase 2, at the developer's wish: the on-device database (table design D-034; plan in
+the phase file).
+Then task 9, step 9.3: give the app the server address (not started). The timeline is drawn
+from sample entries (9.2c done). Before Phase 4, remove the practice tables `client` and
 `client_details`. Root `package.json` has `dev:server`, `dev:mobile` and `db:*` shortcuts.
 A new database password is deferred until before deploy.
 
@@ -42,8 +43,8 @@ None.
 |---|-------|--------|-----------|
 | 1 | Foundation | In progress | [phase-1-foundation.md](phases/phase-1-foundation.md) (loaded below) |
 | 2 | Local journaling | Not started | Created when the phase starts |
-| 3 | Accounts | Not started | Created when the phase starts |
-| 4 | Encryption | Not started | Created when the phase starts |
+| 3 | Encryption | Not started | Created when the phase starts |
+| 4 | Accounts | Not started | Created when the phase starts |
 | 5 | Sync | Not started | Created when the phase starts |
 | 6 | Tests, CI and threat model | Not started | Created when the phase starts |
 | 7 | Ship | Not started | Created when the phase starts |

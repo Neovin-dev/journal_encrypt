@@ -50,12 +50,16 @@ The current phase and progress live in `STATUS.md`; each phase's detailed plan l
 
 1. **Foundation:** monorepo, Postgres in Docker, API skeleton with a health check, Expo app running on a phone and calling the API, a shared types package.
 2. **Local journaling:** app navigation and on-device SQLite storage; create, list, edit and delete plain-text entries, fully offline. No server involved yet.
-3. **Accounts:** sign up and log in with the master password, key derivation on the device, tokens stored in the phone's secure storage, registered devices.
-4. **Encryption:** entries encrypted on the device, a key hierarchy (a master key wraps a data key), a recovery key, biometric unlock.
+3. **Encryption:** a master password and key derivation on the device, entries encrypted on the
+   device, a key hierarchy (a master key wraps a data key), a recovery key, biometric unlock.
+4. **Accounts:** sign up and log in with a login key made from the master password, tokens
+   stored in the phone's secure storage, registered devices.
 5. **Sync:** push and pull encrypted changes, change tracking, deletions synced as tombstones, conflicts kept as two versions.
 6. **Tests, CI and threat model:** fill test gaps, GitHub Actions for lint, typecheck and tests, write the threat model. (Tests are written in every phase; this phase makes them complete.)
 7. **Ship:** deploy the API with HTTPS and backups, build an Android release with EAS, README with screenshots or a demo video.
-8. **Richer content:** moods and tags, a rich text editor, encrypted photos and videos (object storage, uploads, thumbnails).
+8. **Richer content:** moods and tags, a rich text editor, encrypted photos, videos and voice
+   recordings (object storage, uploads, thumbnails), scanning text from a photo while keeping
+   the photo (read on the phone, never on a server), revisit cards, upload from a PC (O-20).
 9. **Stretch:** optional encrypted backup to the user's Google Drive (D-030), on-device
    search, streaks and mood charts, export, reminders.
 

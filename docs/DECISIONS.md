@@ -201,13 +201,39 @@ files, never the whole Drive.
 Routine functions with no state or I/O (such as `apps/mobile/src/utils/date.ts`) are
 Claude's. **Why:** the developer wants to spend the time on React, reactivity and the backend.
 
+### D-032: One-time exception: Claude connected the timeline (2026-12-28)
+At the developer's request, Claude finished task 9.2c: the `TimelineRow` props, the empty
+state and the wiring in `index.tsx`. **Why:** the developer had already practised props and
+`map`, and wanted to move on to the design decisions. New React logic is still the developer's.
+
+### D-033: Text only first, with two kinds: moments and entries (2026-12-28)
+The journal holds small **moments** and longer **entries**. The + button opens the editor for
+a new moment; saving encrypts it and shows it in the timeline. The developer writes all the
+encryption. Revisit cards are postponed (their code is commented out), which answers O-13.
+**Why:** a small first version gets to the database design and encryption sooner.
+
+### D-034: Moments have no title, entries do; both in one table (2026-12-28), answers O-18
+A moment is text only; an entry has a title and text. One `entries` table on the phone with a
+`kind` column and an optional title. **Why:** the timeline shows both together.
+**Rejected:** two tables (every timeline query would have to join them).
+
+### D-035: Encryption comes before accounts (2026-12-28), answers O-19
+Phase 3 is now Encryption and Phase 4 is Accounts; older notes and decisions use the old
+numbers. **Why:** the developer wants encryption early, and the keys are made on the phone, so
+no server is needed. Accounts and sync then only ever handle encrypted data.
+
 ## Open
 
 | # | Question | Needed by |
 |---|----------|-----------|
-| O-2 | Server-side hashing of the login key: Argon2id or bcrypt? | Phase 3 |
+| O-20 | "Upload from PC" (later feature) needs something running on the PC, but D-008 says mobile only. A small web page, or sharing files to the phone? | Phase 8 |
+| O-14 | Tags and milestones: in version 1, or Phase 8 as D-014 says? The design shows both. Proposed: a milestone yes/no in version 1, tags in Phase 8 | Phase 2 (table design) |
+| O-15 | What "DAY 42" counts. Proposed: days since the first entry, counted by calendar day | Phase 2 |
+| O-16 | What the bottom bar opens (Journey, Cards, +, Calendar, Profile), and which are in version 1. Proposed: Journey, + and Profile first | Phase 2 |
+| O-17 | Deleting an entry: ask first, undo, or a bin? Proposed: ask first; the row is marked deleted, not removed, because sync needs it | Phase 2 |
+| O-2 | Server-side hashing of the login key: Argon2id or bcrypt? | Phase 4 |
 | O-4 | Crypto library for React Native (e.g. libsodium bindings) and key-derivation settings | Phase 3 |
-| O-9 | Auth tokens: short-lived access token + refresh token, or long-lived session token? | Phase 3 |
-| O-12 | Runtime validation library (proposed: Zod), and whether schemas live in `packages/shared` (would change D-025) | Phase 3 |
+| O-9 | Auth tokens: short-lived access token + refresh token, or long-lived session token? | Phase 4 |
+| O-12 | Runtime validation library (proposed: Zod), and whether schemas live in `packages/shared` (would change D-025) | Phase 4 |
 | O-5 | Hosting for the API: Fly.io, Railway or a VPS? | Phase 7 |
 | O-10 | Object storage for photos and videos | Phase 8 |

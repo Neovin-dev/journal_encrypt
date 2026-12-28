@@ -1,4 +1,4 @@
-import { Entry } from "@/types/entry";
+import type { Entry } from "@/types/entry";
 
 export const entries: Entry[] = [
   {

@@ -1,12 +1,15 @@
-import { ScrollView, StyleSheet, Text, View } from "react-native";
+import { ScrollView, StyleSheet } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import { BottomBar } from "@/components/bottom-bar";
+import { EmptyTimeline } from "@/components/empty-timeline";
 import { EntryCard } from "@/components/entry-card";
 import { HomeHeader } from "@/components/home-header";
-import { RevisitCard } from "@/components/revisit-card";
+// import { RevisitCard } from "@/components/revisit-card";
+import { TimelineRow } from "@/components/timeline-row";
 import { colors } from "@/constants/theme";
 import { entries } from "@/data/sample-entries";
+import { formatDate, isToday } from "@/utils/date";
 
 export default function HomeScreen() {
   return (
@@ -14,30 +17,31 @@ export default function HomeScreen() {
       <HomeHeader />
 
       <ScrollView contentContainerStyle={styles.timeline}>
-        {entries.map((entry) => (
-          <View key={entry.id} style={styles.row}>
-            <View style={styles.rail}>
-              {entry.id === "1" ? (
-                <View style={styles.dotToday}>
-                  <View style={styles.dotTodayInner} />
-                </View>
-              ) : (
-                <View style={styles.dot} />
-              )}
-              <View style={styles.line}>
-                <View style={styles.lineDashes} />
-              </View>
-            </View>
-            <View style={styles.content}>
-              <Text style={styles.label}>TODAY · DAY 42</Text>
-              <EntryCard
-                time={entry.createdAt}
-                title={entry.title}
-                body={entry.body}
-              />
-            </View>
-          </View>
-        ))}
+        {entries.length === 0 ? (
+          <EmptyTimeline />
+        ) : (
+          <>
+            {/* Revisit cards come in a later phase.
+            <TimelineRow label="REVISIT · FROM 30 DAYS AGO">
+              <RevisitCard />
+            </TimelineRow>
+            */}
+
+            {entries.map((entry) => (
+              <TimelineRow
+                key={entry.id}
+                label={formatDate(entry.createdAt, "day")}
+                isToday={isToday(entry.createdAt)}
+              >
+                <EntryCard
+                  time={formatDate(entry.createdAt, "time")}
+                  title={entry.title}
+                  body={entry.body}
+                />
+              </TimelineRow>
+            ))}
+          </>
+        )}
       </ScrollView>
 
       <BottomBar />
@@ -54,62 +58,5 @@ const styles = StyleSheet.create({
     paddingTop: 22,
     paddingHorizontal: 18,
     paddingBottom: 48,
-  },
-  row: {
-    flexDirection: "row",
-    gap: 12,
-  },
-  rail: {
-    width: 24,
-    alignItems: "center",
-  },
-  dotToday: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 2,
-    borderColor: colors.accent,
-    alignItems: "center",
-    justifyContent: "center",
-  },
-  dotTodayInner: {
-    width: 14,
-    height: 14,
-    borderRadius: 7,
-    backgroundColor: colors.accent,
-  },
-  dot: {
-    width: 10,
-    height: 10,
-    marginTop: 5,
-    borderRadius: 5,
-    backgroundColor: colors.rail,
-  },
-  // Android can't draw a dashed line on one side only, so this clips a box
-  // with a full dashed border down to its left edge.
-  line: {
-    flex: 1,
-    width: 2,
-    overflow: "hidden",
-  },
-  lineDashes: {
-    flex: 1,
-    width: 8,
-    marginVertical: -2,
-    borderWidth: 2,
-    borderStyle: "dashed",
-    borderColor: colors.rail,
-  },
-  content: {
-    flex: 1,
-    gap: 10,
-    paddingBottom: 22,
-  },
-  label: {
-    fontSize: 12,
-    lineHeight: 20,
-    fontWeight: "600",
-    letterSpacing: 1,
-    color: colors.muted,
   },
 });

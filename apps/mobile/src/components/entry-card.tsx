@@ -4,7 +4,7 @@ import { StyleSheet, Text, View } from "react-native";
 import { colors } from "@/constants/theme";
 
 type EntryCardProps = {
-  time: Date;
+  time: string;
   title: string;
   body: string;
 };
@@ -13,7 +13,7 @@ export function EntryCard({ time, title, body }: EntryCardProps) {
   return (
     <View style={styles.card}>
       <View style={styles.topRow}>
-        <Text style={styles.meta}>Sttic</Text>
+        <Text style={styles.meta}>{time}</Text>
         <View style={styles.encrypted}>
           <SymbolView
             name={{ android: "lock", web: "lock" }}

@@ -185,7 +185,7 @@ bundle pass; the look was checked in a browser at phone size, not yet on the pho
 - It uses the phone's own font. The design's font needs extra packages; add later.
 - The "encrypted" label is only a placeholder until Phase 4.
 - `EntryCard` props done by the developer (reviewed 2026-12-27, type check passes).
-- Left for the developer: a list from data (9.2c), chip selection, card flip, and what the
+- Left for the developer: chip selection, card flip, and what the
   buttons do.
 
 ### Plan, 2026-12-27: timeline from data (9.2c)
@@ -194,20 +194,35 @@ bundle pass; the look was checked in a browser at phone size, not yet on the pho
 - [x] `src/data/sample-entries.ts`: a few fixed entries; replaced by SQLite in Phase 2.
 - [x] `src/utils/date.ts`: `formatDate(date, "time" | "day")`, `isToday`, `isYesterday`,
       `isSameDay` (written by Claude, D-031).
-- [ ] `src/components/timeline-row.tsx`: markup and styles done by Claude; the developer adds
-      `label`, `isToday` and `children`.
-- [ ] `src/app/index.tsx`: one `TimelineRow` per entry, `EmptyTimeline` when there are none, the
+- [x] `src/components/timeline-row.tsx`: `label`, `isToday` and `children` (D-032).
+- [x] `src/app/index.tsx`: one `TimelineRow` per entry, `EmptyTimeline` when there are none, the
       revisit card back in its own row, moved styles deleted.
 
 "DAY 42", grouping several entries of one day, and placing the revisit card between entries
 come later. The type stays in the app, not in `packages/shared`: the server only ever sees
 encrypted entries.
 
+### Editor screen, 2026-12-28 (look written by Claude, D-028)
+
+`src/app/new-moment.tsx`: close button, Save button and a text field. + opens it and X closes
+it (checked in a browser; keyboard behaviour not yet checked on the phone). The text isn't
+kept in state and Save does nothing: both are the developer's, together with storage.
+
+### Plan, 2026-12-28: on-device database (Phase 2 work, started early)
+
+Table `entries`: `id` (UUID text), `kind` (`moment` or `entry`), `title` (empty for moments),
+`body`, `created_at`, `updated_at`, `deleted_at` (empty unless deleted). Times are whole
+numbers, milliseconds since 1970. Plain text for now (D-006); Phase 3 moves title and body into
+one encrypted column with a migration.
+
+- `src/db/migrations.ts`: creates the table; tracks the version with `PRAGMA user_version`.
+- `src/db/entries.ts`: the only file with entry SQL; turns rows into `Entry` objects.
+- `src/app/_layout.tsx`: opens the database around the whole app.
+
 ### Remaining steps and why (2026-12-20)
 
 | Step | Why it is needed |
 |---|---|
-| 9.2c Build the timeline from data | The rows are copied by hand; real entries will come as an array |
 | 9.3 Configure the server address | `localhost` on the phone is the phone; the PC address changes, so it is a setting |
 | 9.4 Call `/api/health` | First full trip: phone, server, database |
 | 9.5 Show every state | Networks fail; the user must see what is happening |

@@ -12,7 +12,9 @@ export default function RootLayout() {
           headerShown: false,
           contentStyle: { backgroundColor: colors.background },
         }}
-      />
+      >
+        <Stack.Screen name="new-moment" options={{ animation: "slide_from_bottom" }} />
+      </Stack>
     </>
   );
 }

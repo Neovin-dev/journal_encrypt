@@ -31,9 +31,11 @@ export function HomeHeader() {
         <Pressable style={styles.chip} accessibilityRole="button">
           <Text style={styles.chipText}>Milestones</Text>
         </Pressable>
+        {/* Revisit cards come in a later phase.
         <Pressable style={styles.chip} accessibilityRole="button">
           <Text style={styles.chipText}>Revisit</Text>
         </Pressable>
+        */}
       </ScrollView>
     </View>
   );

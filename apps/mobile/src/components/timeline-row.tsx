@@ -1,22 +1,32 @@
+import type { ReactNode } from "react";
 import { StyleSheet, Text, View } from "react-native";
 
 import { colors } from "@/constants/theme";
 
-export function TimelineRow() {
+type TimelineRowProps = {
+  label: string;
+  isToday?: boolean;
+  children: ReactNode;
+};
+
+export function TimelineRow({ label, isToday = false, children }: TimelineRowProps) {
   return (
     <View style={styles.row}>
       <View style={styles.rail}>
-        {/* Today's dot. Other days use: <View style={styles.dot} /> */}
-        <View style={styles.dotToday}>
-          <View style={styles.dotTodayInner} />
-        </View>
+        {isToday ? (
+          <View style={styles.dotToday}>
+            <View style={styles.dotTodayInner} />
+          </View>
+        ) : (
+          <View style={styles.dot} />
+        )}
         <View style={styles.line}>
           <View style={styles.lineDashes} />
         </View>
       </View>
       <View style={styles.content}>
-        <Text style={styles.label}>TODAY</Text>
-        {/* The card goes here. */}
+        <Text style={styles.label}>{label}</Text>
+        {children}
       </View>
     </View>
   );
