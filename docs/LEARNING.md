@@ -431,6 +431,21 @@ everything the parent wrote as attributes. Vue's match is `defineProps`.
   lone `v-if`. With `&&`, use a real boolean: `items.length && ...` gives `0` when empty,
   and React Native crashes on a bare number outside `<Text>`.
 
+### Data flow (2026-12-28)
+
+**The idea:** data goes down through props, and requests to change it go up through function
+calls. Each piece of data has one owner: the component that holds its state. The screen is
+the result of the current data (UI = f(state)).
+
+- **Child to parent:** there is no `emit`. The parent passes a function (`onSave`), and the
+  child calls it. By convention the prop is `onX` and the parent's function is `handleX`.
+- **Siblings:** move the state up to their closest shared parent ("lifting state up").
+- **Two-way input:** there is no `v-model`; pass `value` down and `onChangeText` for changes.
+- **Far-apart components:** Context, like `provide` / `inject`. Use it for things many screens
+  need (theme, logged-in user), not to skip one or two levels of props.
+- **Between screens:** pass a small value such as an id in the route, then load the data.
+- **Derived values:** calculate them during render instead of storing them in state.
+
 ### Styling in React Native vs CSS (2026-12-27)
 
 - **No selectors, nesting or cascade.** Every element gets its own `style`; a parent can't

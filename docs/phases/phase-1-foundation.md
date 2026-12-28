@@ -190,11 +190,14 @@ bundle pass; the look was checked in a browser at phone size, not yet on the pho
 
 ### Plan, 2026-12-27: timeline from data (9.2c)
 
-- `src/types/entry.ts`: the `Entry` type (`id`, `title`, `body`, `createdAt`).
-- `src/data/sample-entries.ts`: a few fixed entries; replaced by SQLite in Phase 2.
-- `src/utils/date.ts`: `formatTime` and `formatDayLabel`.
-- `src/components/timeline-row.tsx`: dot, line, label and `children`.
-- `src/app/index.tsx`: one row per entry, and a message when there are none.
+- [x] `src/types/entry.ts`: the `Entry` type (`id`, `title`, `body`, `createdAt`).
+- [x] `src/data/sample-entries.ts`: a few fixed entries; replaced by SQLite in Phase 2.
+- [x] `src/utils/date.ts`: `formatDate(date, "time" | "day")`, `isToday`, `isYesterday`,
+      `isSameDay` (written by Claude, D-031).
+- [ ] `src/components/timeline-row.tsx`: markup and styles done by Claude; the developer adds
+      `label`, `isToday` and `children`.
+- [ ] `src/app/index.tsx`: one `TimelineRow` per entry, `EmptyTimeline` when there are none, the
+      revisit card back in its own row, moved styles deleted.
 
 "DAY 42", grouping several entries of one day, and placing the revisit card between entries
 come later. The type stays in the app, not in `packages/shared`: the server only ever sees

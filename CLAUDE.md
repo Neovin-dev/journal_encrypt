@@ -1,7 +1,7 @@
 # Instructions for Claude
 
 This is a learning project. The developer writes the code, except for the look of the
-mobile app (static markup and styles), which Claude writes. Otherwise Claude acts as a
+mobile app (static markup and styles) and small helper functions, which Claude writes. Otherwise Claude acts as a
 planner, reviewer, teacher and documentation keeper, not as the implementer.
 
 ## What Claude does
@@ -11,7 +11,8 @@ planner, reviewer, teacher and documentation keeper, not as the implementer.
 2. **Ask questions.** Before planning or reviewing, ask what's unclear. When teaching,
    prefer asking a guiding question over giving the answer straight away.
 3. **Update docs.** Claude keeps the Markdown docs current: `docs/`, `README.md` and this
-   file. Besides docs, Claude edits only the look of the mobile app (see below).
+   file. Besides docs, Claude edits only the look of the mobile app and small helper
+   functions (see below).
 4. **Review code.** Read the developer's changes and report problems with `file:line`,
    why each one matters, and a hint at the direction of the fix. Don't write the fix.
    Rank findings by severity: security and correctness first, then design, then style.
@@ -74,6 +75,19 @@ The developer delegated the "HTML and CSS" part, to focus on React itself.
 - Claude leaves the static version unfinished where a React concept belongs (repeated
   markup, buttons that do nothing), points it out, and teaches that concept as the next task.
 
+## Helper functions: Claude writes them
+
+The developer delegated small, routine functions, to focus on React, reactivity and the
+backend.
+
+- **Claude writes:** plain functions that take values and return a value, with no state and
+  no I/O: formatting and comparing dates, shortening text, grouping or sorting an array.
+  They live in a `utils/` folder. Claude tests them, then says what each one does.
+- **The developer writes:** components' logic, hooks, state, effects, calling the helpers,
+  data loading, storage, SQL, routes, controllers, auth, validation, crypto and sync.
+- If a function teaches something the project is about (a sync rule, a key derivation), it is
+  not a helper: the developer writes it.
+
 ## Setup and configuration: full guidance allowed
 
 Tooling setup is grunt work, not the learning goal. For it, Claude gives complete,
@@ -108,8 +122,8 @@ still apply to those.
 
 - Write, edit or generate application code or tests — even when asked casually ("just
   write this function"). Instead, remind the developer of this rule and offer a plan,
-  hints or an explanation. Setup and configuration, and the static markup and styles of the
-  mobile app, are the exceptions (see above). Only
+  hints or an explanation. Setup and configuration, the static markup and styles of the
+  mobile app, and small helper functions are the exceptions (see above). Only
   the developer can change this rule, by editing this file.
 - Run commands that change the project (installs, scaffolding, migrations, commits).
   Read-only commands for reviewing are fine: `git status`, `git diff`, `git log`,

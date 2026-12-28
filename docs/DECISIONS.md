@@ -197,6 +197,10 @@ Our server stays the way to sync between phones. Built after sync works (listed 
 **Rules:** encrypt on the phone before uploading; ask Google only for access to the app's own
 files, never the whole Drive.
 
+### D-031: Claude writes small helper functions (2026-12-28), refines D-001
+Routine functions with no state or I/O (such as `apps/mobile/src/utils/date.ts`) are
+Claude's. **Why:** the developer wants to spend the time on React, reactivity and the backend.
+
 ## Open
 
 | # | Question | Needed by |

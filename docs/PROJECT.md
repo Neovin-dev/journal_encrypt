@@ -94,6 +94,8 @@ journal_app/
 │   │       ├── app/        # Screens (Expo Router: one file per route)
 │   │       ├── components/ # Pieces used by screens (cards, header, bottom bar)
 │   │       ├── constants/  # Shared values such as colours (theme.ts)
+│   │       ├── types/      # Shapes used across the app (entry.ts)
+│   │       ├── utils/      # Small helper functions (date.ts)
 │   │       ├── db/         # SQLite schema and queries
 │   │       ├── crypto/     # Key derivation and encryption
 │   │       ├── sync/       # Push/pull and conflict handling
@@ -143,8 +145,8 @@ You'll do these steps yourself as part of Phase 1; ask Claude about any step you
 
 ## 7. How we work
 
-- **You write the code**, except the static markup and styles of the mobile app, which Claude
-  writes (D-028). Claude also plans, asks questions, reviews your changes, explains concepts
+- **You write the code**, except the static markup and styles of the mobile app (D-028) and
+  small helper functions (D-031), which Claude writes. Claude also plans, asks questions, reviews your changes, explains concepts
   and keeps these docs current (see `CLAUDE.md`).
 - Before starting a phase, ask Claude for its plan (it goes in `phases/`). When you're done, ask for a review.
 - Commit small and often, with messages that say what changed and why.

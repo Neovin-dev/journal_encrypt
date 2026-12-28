@@ -11,7 +11,13 @@ export const entries: Entry[] = [
     id: "2",
     title: "whatever 2 ",
     body: "whatever works works",
-    createdAt: new Date(),
+    createdAt: new Date(
+      new Date().getFullYear(),
+      new Date().getMonth(),
+      new Date().getDate() - 1,
+      19,
+      20,
+    ),
   },
   {
     id: "3",

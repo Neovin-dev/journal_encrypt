@@ -17,7 +17,7 @@ export default function HomeScreen() {
         {entries.map((entry) => (
           <View key={entry.id} style={styles.row}>
             <View style={styles.rail}>
-              {entry.id === 1 ? (
+              {entry.id === "1" ? (
                 <View style={styles.dotToday}>
                   <View style={styles.dotTodayInner} />
                 </View>
@@ -31,9 +31,9 @@ export default function HomeScreen() {
             <View style={styles.content}>
               <Text style={styles.label}>TODAY · DAY 42</Text>
               <EntryCard
-                time="10:12:23"
-                title="Long walk after work"
-                body="whatever it takes to have this shit done"
+                time={entry.createdAt}
+                title={entry.title}
+                body={entry.body}
               />
             </View>
           </View>
