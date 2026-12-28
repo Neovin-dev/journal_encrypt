@@ -219,6 +219,13 @@ one encrypted column with a migration.
 - `src/db/entries.ts`: the only file with entry SQL; turns rows into `Entry` objects.
 - `src/app/_layout.tsx`: opens the database around the whole app.
 
+Review, 2026-12-28 (type check passes; SQL run in a test database on the PC, not seen on the phone):
+- [x] Packages installed, `migrateDatabase` written, `SQLiteProvider` in place.
+- [x] Fixed: Time defaults use `unixepoch()`, which gives seconds; the design uses milliseconds.
+- [x] Fixed: `CHECK` values are in double quotes; SQL text belongs in single quotes.
+- [x] `Entry` type, sample entries and `EntryCard` updated (written by Claude, D-036).
+- [ ] `createMoment` and `listEntries` in `src/db/entries.ts`.
+
 ### Remaining steps and why (2026-12-20)
 
 | Step | Why it is needed |

@@ -222,6 +222,11 @@ Phase 3 is now Encryption and Phase 4 is Accounts; older notes and decisions use
 numbers. **Why:** the developer wants encryption early, and the keys are made on the phone, so
 no server is needed. Accounts and sync then only ever handle encrypted data.
 
+### D-036: One-time exception: Claude updated the `Entry` type (2026-12-28)
+At the developer's request, Claude added `kind`, `updatedAt` and the optional title to the type,
+the sample entries and `EntryCard`. **Why:** routine edits. The entry SQL and encryption are
+still the developer's.
+
 ## Open
 
 | # | Question | Needed by |

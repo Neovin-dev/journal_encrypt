@@ -1,6 +1,8 @@
 export type Entry = {
   id: string;
-  title: string;
+  kind: "moment" | "entry";
+  title: string | null;
   body: string;
   createdAt: Date;
+  updatedAt: Date;
 };

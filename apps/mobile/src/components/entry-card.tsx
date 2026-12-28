@@ -5,7 +5,7 @@ import { colors } from "@/constants/theme";
 
 type EntryCardProps = {
   time: string;
-  title: string;
+  title: string | null;
   body: string;
 };
 
@@ -24,7 +24,7 @@ export function EntryCard({ time, title, body }: EntryCardProps) {
         </View>
       </View>
 
-      <Text style={styles.title}>{title}</Text>
+      {title ? <Text style={styles.title}>{title}</Text> : null}
       <Text style={styles.body}>{body}</Text>
 
       <View style={styles.tags}>

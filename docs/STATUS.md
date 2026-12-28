@@ -26,8 +26,9 @@
 
 ## Next step
 
-Ahead of Phase 2, at the developer's wish: the on-device database (table design D-034; plan in
-the phase file).
+Ahead of Phase 2, at the developer's wish: the on-device database (table design D-034; plan and
+review in the phase file). The migration is written; next is `db/entries.ts`,
+then connecting Save and the timeline.
 Then task 9, step 9.3: give the app the server address (not started). The timeline is drawn
 from sample entries (9.2c done). Before Phase 4, remove the practice tables `client` and
 `client_details`. Root `package.json` has `dev:server`, `dev:mobile` and `db:*` shortcuts.
