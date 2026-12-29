@@ -9,8 +9,8 @@ writes all the encryption code.
 
 ## Stage 1: encrypt every entry (works in Expo Go)
 
-- [ ] 1. Install `expo-secure-store` (`pnpm expo install expo-secure-store` in `apps/mobile`).
-- [ ] 2. `src/crypto/data-key.ts`: `createDataKey` makes 32 random bytes and saves them in
+- [x] 1. Install `expo-secure-store` (`pnpm expo install expo-secure-store` in `apps/mobile`).
+- [x] 2. `src/crypto/data-key.ts`: `createDataKey` makes 32 random bytes and saves them in
       SecureStore; `getDataKey` loads them, remembers them, and throws if they are missing.
 - [ ] 3. `src/crypto/entry-cipher.ts`: type `EntryContent` (`kind`, `title`, `body`),
       `encryptEntry(id, content)` gives bytes, `decryptEntry(id, bytes)` gives the content back.

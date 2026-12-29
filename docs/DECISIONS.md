@@ -266,6 +266,11 @@ wouldn't bring back readable entries anyway.
 **Consequences:** no reset by email; losing the password and the recovery key means the entries
 are lost; whoever learns the password can both log in and read.
 
+### D-043: One-time exception: Claude fixed `data-key.ts` (2026-12-30)
+The developer wrote it; after a review, Claude made the fixes at their request (keep and return
+the key, not its text). **Why:** the review had already explained them. The rest of the encryption
+is still the developer's.
+
 ## Open
 
 | # | Question | Needed by |

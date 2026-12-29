@@ -1,6 +1,6 @@
 # Status
 
-**Last updated:** 2026-12-29
+**Last updated:** 2026-12-30
 **Current phase:** 3 (Encryption), stage 1
 
 ## Where things stand
@@ -28,7 +28,8 @@
 
 ## Next step
 
-1. Encryption stage 1 (developer writes it): the steps are in the phase file below.
+1. Encryption stage 1 (developer writes it): `data-key.ts` is done; next is `entry-cipher.ts`.
+   The steps are in the phase file below.
 2. On the phone, confirm once that Profile shows "API OK, database connected".
 3. Stage 2: choose the Argon2id library (O-4) and make a development build.
 
