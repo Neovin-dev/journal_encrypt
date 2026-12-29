@@ -1,7 +1,7 @@
 # Status
 
 **Last updated:** 2026-12-29
-**Current phase:** 1 (Foundation), in progress
+**Current phase:** 3 (Encryption), stage 1
 
 ## Where things stand
 
@@ -12,7 +12,7 @@
 - Tasks 1–2 done: workspace root with pnpm pinned, `pnpm-workspace.yaml`, TypeScript 7 at
   the root, and a shared `tsconfig.base.json` with only environment-independent options.
   `apps/mobile` holds the Expo app, named Moments (D-027), with a home
-  screen that draws sample entries from an array: no state, storage or working buttons yet.
+  screen that shows moments saved in SQLite on the phone, and an editor to write one.
 - The API is an ES module package (D-020).
 - Task 3 done: Postgres 17 in Docker on `127.0.0.1:5433`, credentials from `.env`.
 - Task 4 done: Express 5 server in `apps/server` (`app.ts` + `index.ts`), port 3000.
@@ -23,16 +23,18 @@
 - Task 6 done: first migration works up, down and up again.
 - Task 7 done: `GET /api/health` asks the database; 200 or 503, tested live.
 - Task 8 done: `packages/shared` exports `HealthResponse`, used by the health controller.
+- Tasks 9 and 10 done (written by Claude, D-039): the Profile screen shows the server check,
+  and the README works from a fresh copy. Not confirmed on the phone yet.
 
 ## Next step
 
-Ahead of Phase 2, at the developer's wish: the on-device database (table design D-034; plan and
-review in the phase file). The migration and `listEntries` are written; `db/entries.ts` works in a PC test; next is
-connecting Save and the timeline (plan in the phase file), which also checks it on the phone.
-Then task 9, step 9.3: give the app the server address (not started). The timeline is drawn
-from sample entries (9.2c done). Before Phase 4, remove the practice tables `client` and
-`client_details`. Root `package.json` has `dev:server`, `dev:mobile` and `db:*` shortcuts.
-A new database password is deferred until before deploy.
+1. Encryption stage 1 (developer writes it): the steps are in the phase file below.
+2. On the phone, confirm once that Profile shows "API OK, database connected".
+3. Stage 2: choose the Argon2id library (O-4) and make a development build.
+
+Phase 2 still needs reading, editing and deleting, and an editor for longer entries; this comes
+after encryption stage 1. Before Phase 4, remove the practice tables `client` and
+`client_details`. A new database password is deferred until before deploy.
 
 ## Blockers and known issues
 
@@ -42,9 +44,9 @@ None.
 
 | # | Phase | Status | Plan file |
 |---|-------|--------|-----------|
-| 1 | Foundation | In progress | [phase-1-foundation.md](phases/phase-1-foundation.md) (loaded below) |
-| 2 | Local journaling | Not started | Created when the phase starts |
-| 3 | Encryption | Not started | Created when the phase starts |
+| 1 | Foundation | Built; phone check not confirmed | [phase-1-foundation.md](phases/phase-1-foundation.md) |
+| 2 | Local journaling | Partly done: saving and listing moments | Notes are in the Phase 1 file |
+| 3 | Encryption | In progress | [phase-3-encryption.md](phases/phase-3-encryption.md) (loaded below) |
 | 4 | Accounts | Not started | Created when the phase starts |
 | 5 | Sync | Not started | Created when the phase starts |
 | 6 | Tests, CI and threat model | Not started | Created when the phase starts |
@@ -57,4 +59,4 @@ finished phases stay as plain links and are only opened when they're needed.
 
 ## Current phase
 
-@phases/phase-1-foundation.md
+@phases/phase-3-encryption.md

@@ -35,7 +35,7 @@ Picking up after a break means reading `STATUS.md`, not remembering where things
 | # | Goal | What "done" looks like |
 |---|------|------------------------|
 | 1 | **Offline journaling** | Write, edit and delete entries on the phone with no internet. |
-| 2 | **Zero-knowledge encryption** | One master password is stretched on the device into a login key and an encryption key; the server never sees the encryption key or plaintext. A threat model is written up. |
+| 2 | **Zero-knowledge encryption** | A vault password, separate from the account password, unlocks the encryption key on the device; the server never sees either the vault password, the key or plaintext. A threat model is written up. |
 | 3 | **Encrypted sync** | Entries sync between devices as encrypted blobs. Conflicting edits keep both versions. |
 | 4 | **Solid backend** | Typed REST API, validation, consistent errors, auth with tokens, rate limiting. |
 | 5 | **Quality** | Unit tests for crypto and sync logic, API integration tests against a real Postgres, CI on every push. |
@@ -50,9 +50,9 @@ The current phase and progress live in `STATUS.md`; each phase's detailed plan l
 
 1. **Foundation:** monorepo, Postgres in Docker, API skeleton with a health check, Expo app running on a phone and calling the API, a shared types package.
 2. **Local journaling:** app navigation and on-device SQLite storage; create, list, edit and delete plain-text entries, fully offline. No server involved yet.
-3. **Encryption:** a master password and key derivation on the device, entries encrypted on the
-   device, a key hierarchy (a master key wraps a data key), a recovery key, biometric unlock.
-4. **Accounts:** sign up and log in with a login key made from the master password, tokens
+3. **Encryption:** entries encrypted on the device with a random data key, a vault password and a
+   recovery key that each lock that data key, biometric unlock.
+4. **Accounts:** sign up and log in with an account password (separate from the vault password), tokens
    stored in the phone's secure storage, registered devices.
 5. **Sync:** push and pull encrypted changes, change tracking, deletions synced as tombstones, conflicts kept as two versions.
 6. **Tests, CI and threat model:** fill test gaps, GitHub Actions for lint, typecheck and tests, write the threat model. (Tests are written in every phase; this phase makes them complete.)
@@ -103,6 +103,7 @@ journal_app/
 │   │       ├── db/         # SQLite schema and queries
 │   │       ├── crypto/     # Key derivation and encryption
 │   │       ├── sync/       # Push/pull and conflict handling
+│   │       ├── config/     # Settings such as the server address (env.ts)
 │   │       └── api/        # Calls to the backend
 │   └── server/             # Express backend
 │       ├── db/migrations/  # dbmate SQL migrations

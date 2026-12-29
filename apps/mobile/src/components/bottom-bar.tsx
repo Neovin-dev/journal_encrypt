@@ -39,7 +39,12 @@ export function BottomBar() {
           tintColor={colors.muted}
         />
       </Pressable>
-      <Pressable style={styles.item} accessibilityRole="button" accessibilityLabel="Profile">
+      <Pressable
+        style={styles.item}
+        accessibilityRole="button"
+        accessibilityLabel="Profile"
+        onPress={() => router.push("/profile")}
+      >
         <SymbolView
           name={{ android: "person", web: "person" }}
           size={24}

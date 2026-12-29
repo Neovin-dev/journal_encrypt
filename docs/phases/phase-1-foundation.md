@@ -1,6 +1,6 @@
 # Phase 1: Foundation
 
-**Status:** In progress
+**Status:** Built (2026-12-29); the last phone check is not confirmed
 **Goal:** The monorepo is set up; the database, the API and the Expo app all run locally,
 and the app on your phone can reach the API, which can reach the database. No features yet.
 
@@ -31,9 +31,9 @@ and the app on your phone can reach the API, which can reach the database. No fe
       database succeeds.
 - [x] 8. **Shared package:** `packages/shared` exporting the health response type, imported
       by the API.
-- [ ] 9. **Mobile skeleton:** an Expo TypeScript app (with Expo Router) in `apps/mobile`
+- [x] 9. **Mobile skeleton:** an Expo TypeScript app (with Expo Router) in `apps/mobile`
       that calls `/api/health` and shows the result, using the shared type.
-- [ ] 10. **README:** how to start everything from a fresh clone.
+- [x] 10. **README:** how to start everything from a fresh clone.
 
 ## Done when
 
@@ -232,17 +232,18 @@ Review, 2026-12-28 (type check passes; SQL run in a test database on the PC, not
 ### Plan, 2026-12-28: Save button and real timeline (developer's task)
 
 `createMoment(db, body)` was simplified by Claude on request; it always saves a moment.
-- [ ] `src/app/new-moment.tsx`: text in `useState`, Save calls `createMoment`, then goes back;
+- [x] `src/app/new-moment.tsx`: text in `useState`, Save calls `createMoment`, then goes back;
       no empty moments, no double save, a message if saving fails.
-- [ ] `src/app/index.tsx`: entries in `useState`, loaded with `listEntries` in `useFocusEffect`,
+- [x] `src/app/index.tsx`: entries in `useState`, loaded with `listEntries` in `useFocusEffect`,
       so the list reloads on return; the sample entries are deleted.
 
-### Remaining steps and why (2026-12-20)
+Reviewed 2026-12-29: no problems, type check passes, Android bundle builds. Not confirmed on the
+phone yet.
 
-| Step | Why it is needed |
-|---|---|
-| 9.3 Configure the server address | `localhost` on the phone is the phone; the PC address changes, so it is a setting |
-| 9.4 Call `/api/health` | First full trip: phone, server, database |
-| 9.5 Show every state | Networks fail; the user must see what is happening |
-| 10.1 Write the README | Anyone (including us after a break) can start the project |
-| 10.2 Follow it from a fresh clone | Finds the steps that only work on this PC |
+### Server check and README, 2026-12-29 (written by Claude, D-039)
+
+The Profile button opens `src/app/profile.tsx`, which shows the answer of `/api/health`.
+- Every state checked in a browser against a fake server: connected, database down, wrong
+  answer, and no answer (gives up after 5 seconds). The real server answers on the Wi-Fi address.
+- The README's steps worked in a fresh copy with its own database: install, migrate, start.
+- [ ] Last check for this phase: the phone shows "API OK, database connected".

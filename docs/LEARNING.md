@@ -12,6 +12,8 @@ Newest topics are added at the end of their group.
   `db:*` scripts, the golden rules (2026-12-06)
 - [How the server starts](study/server-setup.md): a walkthrough of the setup Claude
   wrote under D-023, file by file (2026-12-06)
+- [How encryption works](study/encryption.md): every flow from first start to a new phone, what
+  is encrypted where, what it does not protect against (2026-12-29)
 
 ---
 
@@ -459,6 +461,26 @@ the result of the current data (UI = f(state)).
   `paddingHorizontal` / `paddingVertical` instead of `padding: 10px 20px`.
 - **Missing:** `:hover`, `::before`, media queries. Use `Pressable`'s pressed state, an extra
   `View`, and `useWindowDimensions`.
+
+---
+
+## Encryption
+
+Longer notes: [How encryption works](study/encryption.md).
+
+### Keys, nonces, tags and bytes (2026-12-29)
+
+- **Bytes, not text:** ciphers work on bytes. `TextEncoder` turns text into bytes and
+  `TextDecoder` turns them back. In `expo-crypto`, a string is read as base64, so plain text
+  must be turned into bytes first.
+- **Key:** 32 random bytes. The same key locks and unlocks. It must come from a secure random
+  source, never from `Math.random`.
+- **Nonce:** a random number used once. It makes the same text look different every time. It is
+  not secret and is stored with the result. Reusing one with the same key breaks AES-GCM.
+- **Tag:** a 16-byte seal. If the bytes, the key or the extra data don't match, decrypting fails
+  instead of giving wrong text.
+- **Additional data:** not hidden, only checked. Using the entry id ties the text to its row.
+- **SecureStore:** small strings protected by Android's Keystore. Lost when the app is uninstalled.
 
 ---
 

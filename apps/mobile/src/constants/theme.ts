@@ -7,6 +7,7 @@ export const colors = {
   muted: "#5F6763",
   border: "#DAD3C5",
   accent: "#2D6A4F",
+  danger: "#B3432B",
   accentSoft: "#E3EFE9",
   neutralSoft: "#EFEADF",
   rail: "#C9C0AE",
