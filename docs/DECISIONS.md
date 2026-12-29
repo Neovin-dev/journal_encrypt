@@ -227,6 +227,15 @@ At the developer's request, Claude added `kind`, `updatedAt` and the optional ti
 the sample entries and `EntryCard`. **Why:** routine edits. The entry SQL and encryption are
 still the developer's.
 
+### D-037: One-time exception: Claude wrote `listEntries` (2026-12-28)
+At the developer's request, after the pattern was taught. **Why:** the developer said they
+understood it. `createMoment`, the row type and all encryption are still the developer's.
+
+### D-038: One-time exception: full code shown for the Save button (2026-12-29)
+At the developer's request, Claude showed the real code for the Save button and the timeline
+in chat, explained line by line; the developer puts it in the files. **Why:** it is the first
+task with state and effects. Encryption is still the developer's.
+
 ## Open
 
 | # | Question | Needed by |

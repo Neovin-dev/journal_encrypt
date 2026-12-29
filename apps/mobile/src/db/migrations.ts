@@ -19,6 +19,4 @@ export async function migrateDatabase(db: SQLiteDatabase) {
             PRAGMA user_version = 1;
             `);
   }
-
-  console.log(await db.getAllAsync("PRAGMA table_info(entries)"));
 }

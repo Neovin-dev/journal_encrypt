@@ -224,7 +224,18 @@ Review, 2026-12-28 (type check passes; SQL run in a test database on the PC, not
 - [x] Fixed: Time defaults use `unixepoch()`, which gives seconds; the design uses milliseconds.
 - [x] Fixed: `CHECK` values are in double quotes; SQL text belongs in single quotes.
 - [x] `Entry` type, sample entries and `EntryCard` updated (written by Claude, D-036).
-- [ ] `createMoment` and `listEntries` in `src/db/entries.ts`.
+- [x] `listEntries` in `src/db/entries.ts` (written by Claude, D-037).
+- [x] Fixed by Claude on request: `createMoment` had 7 placeholders for 6 columns.
+- [x] Fixed by Claude on request: `EntryRow` times are numbers, and `toEntry` turns them into dates.
+- [ ] Check on the phone. Saving, reading and reopening worked in a test on the PC.
+
+### Plan, 2026-12-28: Save button and real timeline (developer's task)
+
+`createMoment(db, body)` was simplified by Claude on request; it always saves a moment.
+- [ ] `src/app/new-moment.tsx`: text in `useState`, Save calls `createMoment`, then goes back;
+      no empty moments, no double save, a message if saving fails.
+- [ ] `src/app/index.tsx`: entries in `useState`, loaded with `listEntries` in `useFocusEffect`,
+      so the list reloads on return; the sample entries are deleted.
 
 ### Remaining steps and why (2026-12-20)
 

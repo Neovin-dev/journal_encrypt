@@ -1,11 +1,42 @@
 import { router } from "expo-router";
 import { SymbolView } from "expo-symbols";
-import { KeyboardAvoidingView, Pressable, StyleSheet, Text, TextInput, View } from "react-native";
+import {
+  Alert,
+  KeyboardAvoidingView,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-
 import { colors } from "@/constants/theme";
+import { useSQLiteContext } from "expo-sqlite";
+import { useState } from "react";
+import { createMoment } from "@/db/entries";
 
 export default function NewMomentScreen() {
+  const db = useSQLiteContext();
+  const [text, setText] = useState("");
+  const [saving, setSaving] = useState(false);
+
+  async function handleSave() {
+    const body = text.trim();
+    if (body === "") return;
+
+    setSaving(true);
+    try {
+      await createMoment(db, body);
+      router.back();
+    } catch (error) {
+      console.error(error);
+      Alert.alert(
+        "Couldn't save",
+        "Your moment wasn't saved. Please try again.",
+      );
+      setSaving(false);
+    }
+  }
   return (
     <SafeAreaView style={styles.screen}>
       <KeyboardAvoidingView style={styles.fill} behavior="padding">
@@ -23,7 +54,12 @@ export default function NewMomentScreen() {
             />
           </Pressable>
           <Text style={styles.heading}>New moment</Text>
-          <Pressable style={styles.save} accessibilityRole="button">
+          <Pressable
+            style={styles.save}
+            accessibilityRole="button"
+            onPress={handleSave}
+            disabled={saving}
+          >
             <Text style={styles.saveText}>Save</Text>
           </Pressable>
         </View>
@@ -32,6 +68,8 @@ export default function NewMomentScreen() {
           style={styles.input}
           multiline
           autoFocus
+          value={text}
+          onChangeText={setText}
           accessibilityLabel="Moment text"
           placeholder="What's on your mind?"
           placeholderTextColor={colors.muted}

@@ -8,10 +8,23 @@ import { HomeHeader } from "@/components/home-header";
 // import { RevisitCard } from "@/components/revisit-card";
 import { TimelineRow } from "@/components/timeline-row";
 import { colors } from "@/constants/theme";
-import { entries } from "@/data/sample-entries";
 import { formatDate, isToday } from "@/utils/date";
+import { useSQLiteContext } from "expo-sqlite";
+import { useCallback, useState } from "react";
+import { Entry } from "@/types/entry";
+import { useFocusEffect } from "expo-router";
+import { listEntries } from "@/db/entries";
 
 export default function HomeScreen() {
+  const db = useSQLiteContext();
+  const [entries, setEntries] = useState<Entry[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      listEntries(db).then(setEntries).catch(console.error);
+    }, [db]),
+  );
+
   return (
     <SafeAreaView style={styles.screen} edges={["top"]}>
       <HomeHeader />
