@@ -15,24 +15,27 @@ Think of a safe inside a house.
 
 - **Your entries** are in the safe.
 - **The data key** is the only key that opens the safe.
-- That key is kept in two small locked boxes. **Your vault password** opens one, and **your
+- That key is kept in two small locked boxes. **Your password** opens one, and **your
   recovery key** opens the other.
 - **Our server** can store a copy of the safe and the locked boxes. It can't open any of them.
 
 ```
-vault password ──► vault key ──► opens box 1 ─┐
-                                              ├─► data key ──► opens every entry
-recovery key ────────────────► opens box 2 ─┘
+password ──► vault key ──► opens box 1 ─┐
+                                        ├─► data key ──► opens every entry
+recovery key ──────────► opens box 2 ─┘
 ```
 
-**Two passwords, two jobs (D-040):**
+**One password, two keys (D-042).** The user has one password. The phone makes two keys from it:
 
-| | Account password | Vault password |
-|---|---|---|
-| What it does | Logs in to the server, for sync | Opens the journal |
-| Sent to the server? | Yes, over HTTPS. The server saves only a slow hash | Never |
-| Needed offline? | No | Yes, or a fingerprint |
-| If forgotten | Reset it. Entries are safe | Use the recovery key. Without it, entries are lost |
+```
+                          ┌─► login key ──► sent to the server, to log in
+password + salt ──► root ─┤
+        (Argon2id)        └─► vault key ──► never leaves the phone
+                     (HKDF)
+```
+
+Neither key can be worked out from the other, so the server can check the login key but can't
+open the box. The password itself is never sent.
 
 ## 2. Words to know
 
@@ -46,6 +49,7 @@ recovery key ────────────────► opens box 2 ─
 | **Additional data** | Extra information that is checked but not hidden. We use the entry's `id` |
 | **Argon2id** | Turns a password into a key, slowly on purpose, so guessing passwords is expensive |
 | **Salt** | A random value mixed in with the password, so two people with the same password get different keys. Not secret |
+| **HKDF** | Splits one strong key into several separate keys, using a label for each |
 | **SecureStore** | Small storage on the phone, protected by Android's Keystore |
 
 ## 3. The keys
@@ -53,13 +57,28 @@ recovery key ────────────────► opens box 2 ─
 | Secret | How it is made | Where it is kept |
 |---|---|---|
 | **Data key** | 32 random bytes, made once | In memory while unlocked. Saved only in locked form (stage 1: in SecureStore) |
-| **Vault password** | Chosen by the user | In the user's head |
-| **Vault key** | Vault password + salt, through Argon2id | In memory for a moment, then dropped |
+| **Password** | Chosen by the user | In the user's head |
+| **Login key** | Password + salt, through Argon2id, then HKDF with the label "login" | Never saved on the phone. The server saves only its hash |
+| **Vault key** | Password + salt, through Argon2id, then HKDF with the label "vault" | In memory for a moment, then dropped |
 | **Recovery key** | A long random code, shown once | On paper or in a password manager |
 
 **Why not encrypt entries with the password directly?** Changing the password would mean
 encrypting every entry again, and a recovery key would be impossible. With a data key in the
 middle, only one small box is locked again.
+
+### How long each value lives
+
+| Value | Made | Saved? | Changes when |
+|---|---|---|---|
+| Salt | At vault creation | Yes, openly, next to box 1 | The password changes |
+| Data key | Once, at first start | Only locked, in box 1 and box 2 | Never |
+| Vault key and login key | Again each time the password is typed | No | The password or salt changes |
+| Box 1 | At vault creation | Yes | The password changes |
+| Box 2 | At vault creation | Yes | A new recovery key is made |
+| Nonce | At every save or lock | Yes, at the front of the encrypted bytes | Every time |
+
+The salt must be saved: the same password with a different salt gives a different key, and box 1
+would never open again.
 
 ## 4. The flows
 
@@ -97,7 +116,7 @@ bytes
 
 ### Create the vault (stage 2)
 
-1. The user chooses a vault password.
+1. The user chooses a password.
 2. Argon2id turns the password and a new random salt into the vault key.
 3. The vault key locks the data key: box 1.
 4. The app makes a recovery key, which also locks the data key: box 2.
@@ -109,19 +128,22 @@ Existing entries aren't touched, because the data key stays the same.
 
 ### Unlock and lock (stage 2)
 
-1. The user types the vault password.
+1. The user types the password.
 2. Argon2id makes the vault key again, using the saved salt and settings.
 3. The vault key tries to open box 1. **Wrong password:** the tag doesn't match, so it fails. The
    app never needs to save the password to check it.
 4. **Right password:** the data key is in memory and the journal opens.
 5. **Locking** drops the data key and the decrypted entries from memory.
 
-### Change the vault password (stage 2)
+### Change the password (stage 2)
 
-Open box 1 with the old password, then lock the same data key with the new one. Entries stay as
-they are.
+1. Open box 1 with the old password. This gives the data key.
+2. Make a new salt. The new password and new salt give a new vault key and login key.
+3. Lock the **same** data key with the new vault key: a new box 1. Entries and box 2 don't change.
+4. With sync on, send the old login key as proof, with the new login key, salt and box 1. The
+   server replaces all three in one transaction; saving only some could lock the user out.
 
-### Forgot the vault password (stage 2)
+### Forgot the password (stage 2)
 
 Open box 2 with the recovery key, choose a new password, and make a new box 1. Without the
 recovery key nobody can help, including us.
@@ -143,12 +165,16 @@ Entries are encrypted before they leave the phone. The server only checks who is
 
 ### New phone (Phases 4 and 5)
 
-1. Log in with the **account password**.
-2. Download the locked boxes, the salt and the encrypted entries.
-3. Type the **vault password** (or recovery key). It opens the box on the phone.
-4. The data key opens the entries.
+1. Type the email and password. The server returns the salt for that email.
+2. The phone makes the login key and the vault key.
+3. The server hashes the login key and compares it with the saved hash. If they match, it sends
+   the locked boxes and the encrypted entries.
+4. The vault key opens box 1 on the phone, and the data key opens the entries.
 
-Logging in alone shows nothing readable.
+*Still to decide in Phase 4:* how the recovery key proves who the user is to the server, and what
+the server answers when the email doesn't exist (it shouldn't reveal that).
+
+The user types one password, once.
 
 ## 5. What is stored where
 
@@ -159,8 +185,8 @@ Logging in alone shows nothing readable.
 | Entry id, change time, deleted or not | Readable | Readable (sync needs them) |
 | Data key | Stage 1: in SecureStore. Stage 2: locked | Locked |
 | Salt and Argon2id settings | Readable (not secret) | Readable (not secret) |
-| Vault password, vault key, recovery key | Not stored | Never sent |
-| Account password | Not stored | Only a slow hash |
+| Password, vault key, recovery key | Not stored | Never sent |
+| Login key | Not stored | Only a hash |
 
 The server can also see the account, the number of entries, their rough size, sync times and the
 IP address.
@@ -173,19 +199,20 @@ stage 1 it is only a readable column on the phone.
 | What happens | Result |
 |---|---|
 | Someone copies the phone's database file | They see ids, times and random-looking bytes |
-| Our server is hacked | Same, plus the locked boxes. They must guess the vault password, and Argon2id makes each guess slow |
-| Someone learns the account password | They can download encrypted data and possibly delete it, but can't read it |
+| Our server is hacked | Same, plus the locked boxes. They must guess the password, and Argon2id makes each guess slow |
+| Someone learns the login key (not the password) | They can download encrypted data and possibly delete it, but can't read it |
+| Someone learns the password | They can log in and read everything. This is the cost of having one password |
 | A stored byte is changed, or text is moved to another entry | Decrypting fails with an error |
 | The app is uninstalled in stage 1 | The key and the entries are lost |
-| The app is uninstalled after sync exists | Log in, type the vault password, and synced entries come back |
-| Vault password **and** recovery key are lost | The entries can't be recovered |
+| The app is uninstalled after sync exists | Log in, type the password, and synced entries come back |
+| Password **and** recovery key are lost | The entries can't be recovered |
 
 ## 7. What it can't protect against
 
 - Someone holding the phone while the journal is unlocked.
 - Malware, a malicious keyboard, or screenshots.
-- A weak vault password, if someone has the locked box and can keep guessing.
-- Someone who already has the data key. Changing the vault password doesn't change the data key.
+- A weak password, if someone has the locked box and can keep guessing.
+- Someone who already has the data key. Changing the password doesn't change the data key.
 - In stage 1 only: someone who can open the app, because there is no password yet.
 
 ## 8. Where the code lives
@@ -215,9 +242,9 @@ library is still open (O-4) and needs a development build.
 
 ## 9. Test yourself
 
-1. Why isn't the vault password used directly to encrypt entries?
-2. What happens to old entries when the vault password changes?
+1. Why isn't the password used directly to encrypt entries?
+2. What happens to old entries when the password changes?
 3. Why must every save use a new nonce, and why can it be stored openly?
-4. How does the app know a vault password is wrong without saving it?
+4. How does the app know a password is wrong without saving it?
 5. The server is hacked. What does the attacker have?
-6. You log in on a new phone but don't know the vault password. What can you see?
+6. What happens if the salt is lost?

@@ -468,6 +468,20 @@ the result of the current data (UI = f(state)).
 
 Longer notes: [How encryption works](study/encryption.md).
 
+### The kinds of cryptography (2026-12-29)
+
+- **Encoding** (base64) changes the format and protects nothing. **Hashing** is one-way.
+  **Encryption** can be undone, but only with the key.
+- **Symmetric** (AES, ChaCha20): one key locks and unlocks; fast. Used for entries.
+- **Asymmetric** (RSA, X25519): a public key locks, a private key unlocks. For sharing with other
+  people and for HTTPS, so Moments doesn't need its own.
+- **Modes:** ECB shows patterns, CBC hides text but doesn't notice changes, GCM does both.
+- **Fast hash** (SHA-256) for data; **slow hash** (Argon2id) for passwords; **HKDF** splits one
+  strong key into several.
+- **Envelope encryption:** one key encrypts the data, another encrypts that key.
+- **Where it happens:** in transit (HTTPS), at rest (disk; the server can still read it), end to
+  end (only the user's devices can read it).
+
 ### Keys, nonces, tags and bytes (2026-12-29)
 
 - **Bytes, not text:** ciphers work on bytes. `TextEncoder` turns text into bytes and

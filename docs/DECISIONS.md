@@ -243,7 +243,7 @@ In development the app finds the server at the PC it was loaded from; `EXPO_PUBL
 overrides that. **Why:** the PC's Wi-Fi address changes, so a fixed address keeps breaking.
 **Rejected:** always typing the address into `.env.local`.
 
-### D-040: Two passwords: account and vault (2026-12-29), answers O-21, replaces D-011
+### D-040: Two passwords: account and vault (2026-12-29), answers O-21, replaces D-011. **Replaced by D-042.**
 The account password logs in to the server. The vault password opens the journal and never
 leaves the phone. A recovery key, shown once, also opens the vault.
 **Why:** the developer asked for two. The vault works without an account, and the account
@@ -257,6 +257,15 @@ AES-256-GCM with one random data key, kept in `expo-secure-store` until the vaul
 exists. **Why:** `expo-crypto` is already installed and works in Expo Go.
 **Consequence:** version 2 of the phone's table drops the old plain-text test moments.
 
+### D-042: One password makes two keys (2026-12-29), replaces D-040, returns to D-011
+The phone turns the password and a saved salt into two separate keys (Argon2id, then HKDF): a
+login key for the server and a vault key that locks the data key. A recovery key also opens the vault.
+**Why:** two passwords in a row felt wrong to the developer, and resetting an account password
+wouldn't bring back readable entries anyway.
+**Rejected:** two passwords (D-040), login by email code (needs an email service).
+**Consequences:** no reset by email; losing the password and the recovery key means the entries
+are lost; whoever learns the password can both log in and read.
+
 ## Open
 
 | # | Question | Needed by |
@@ -266,8 +275,8 @@ exists. **Why:** `expo-crypto` is already installed and works in Expo Go.
 | O-15 | What "DAY 42" counts. Proposed: days since the first entry, counted by calendar day | Phase 2 |
 | O-16 | What the bottom bar opens (Journey, Cards, +, Calendar, Profile), and which are in version 1. Proposed: Journey, + and Profile first | Phase 2 |
 | O-17 | Deleting an entry: ask first, undo, or a bin? Proposed: ask first; the row is marked deleted, not removed, because sync needs it | Phase 2 |
-| O-2 | Server-side hashing of the account password: Argon2id or bcrypt? | Phase 4 |
-| O-4 | Library and settings for Argon2id (vault password). `expo-crypto` has no Argon2; `react-native-libsodium` and `react-native-quick-crypto` need a development build | Phase 3, stage 2 |
+| O-2 | Server-side hashing of the login key: Argon2id or bcrypt? | Phase 4 |
+| O-4 | Library and settings for Argon2id, and which one provides HKDF. `expo-crypto` has no Argon2; `react-native-libsodium` and `react-native-quick-crypto` need a development build | Phase 3, stage 2 |
 | O-9 | Auth tokens: short-lived access token + refresh token, or long-lived session token? | Phase 4 |
 | O-12 | Runtime validation library (proposed: Zod), and whether schemas live in `packages/shared` (would change D-025) | Phase 4 |
 | O-5 | Hosting for the API: Fly.io, Railway or a VPS? | Phase 7 |
