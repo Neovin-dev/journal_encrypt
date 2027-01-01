@@ -7,30 +7,35 @@ journal, and a recovery key opens it if the password is forgotten.
 The design and its reasons are in [encryption.md](../study/encryption.md). The developer
 writes all the encryption code.
 
-## Stage 1: encrypt every entry (works in Expo Go)
+## Stage 1: encrypt every entry (works in Expo Go). Done 2027-01-02
 
 - [x] 1. Install `expo-secure-store` (`pnpm expo install expo-secure-store` in `apps/mobile`).
 - [x] 2. `src/crypto/data-key.ts`: `createDataKey` makes 32 random bytes and saves them in
       SecureStore; `getDataKey` loads them, remembers them, and throws if they are missing.
-- [ ] 3. `src/crypto/entry-cipher.ts`: type `EntryContent` (`kind`, `title`, `body`),
+- [x] 3. `src/crypto/entry-cipher.ts`: type `EntryContent` (`kind`, `title`, `body`),
       `encryptEntry(id, content)` gives bytes, `decryptEntry(id, bytes)` gives the content back.
-- [ ] 4. `src/db/migrations.ts`: version 2 creates the data key, then replaces the table with
+- [x] 4. `src/db/migrations.ts`: version 2 creates the data key, then replaces the table with
       `id`, `content` (BLOB), `created_at`, `updated_at`, `deleted_at`. Old test moments are deleted.
-- [ ] 5. `src/db/entries.ts`: `createMoment` encrypts, `listEntries` decrypts. Screens don't change.
-- [ ] 6. Checks: survives a restart; the stored bytes are unreadable; a changed byte, a wrong
-      id and a wrong key all fail; the same text twice gives different bytes.
+- [x] 5. `src/db/entries.ts`: `createMoment` encrypts, `listEntries` decrypts. Screens don't change.
+- [x] 6. Checks (2027-01-02): works on the phone. On the PC: survives a restart; the stored
+      bytes are unreadable; a changed byte, a wrong id and a wrong key all fail; the same text
+      twice gives different bytes.
 
 **What stage 1 does not do yet:** the data key is protected by the phone, not by a password.
 Uninstalling the app loses the key and the entries.
 
 ## Stage 2: password and recovery key (needs a development build)
 
-- [ ] Choose the Argon2id library (O-4) and make a development build.
-- [ ] Password + saved salt → Argon2id → HKDF → vault key, which locks the data key. The login key
-      is made the same way in Phase 4 (D-042).
-- [ ] Recovery key, shown once, also locks the data key.
-- [ ] Screens: create vault, unlock, change password, recover. Lock when the app is left.
-- [ ] Remove the unlocked data key from SecureStore.
+- [ ] 1. Development build with `react-native-quick-crypto` (proposed, O-4). Needs
+      `react-native-nitro-modules` 0.36 or newer on React Native 0.88. It is a separate app from
+      Expo Go, so it starts with an empty journal.
+- [ ] 2. Password + saved salt → Argon2id → HKDF → vault key. The login key is made the same way in
+      Phase 4 (D-042). Measure Argon2id on the phone; OWASP's minimum is 19 MiB, 2 passes, 1 lane.
+- [ ] 3. Lock and unlock the data key with the vault key (box 1).
+- [ ] 4. Table version 3: one row with the salt, the Argon2id settings and the boxes.
+- [ ] 5. Screens: create the password, unlock. The data key leaves SecureStore here.
+- [ ] 6. Recovery key, shown once, also locks the data key (box 2).
+- [ ] 7. Change password, recover, and lock when the app is left.
 
 ## Stage 3: fingerprint unlock
 
@@ -45,6 +50,6 @@ Uninstalling the app loses the key and the entries.
 ## Notes
 
 - The crypto calls planned for stage 1 were type checked against `expo-crypto` 58.0.9 on
-  2026-12-29. They have not been run on the phone.
+  2026-12-29. The developer confirmed stage 1 on the phone on 2027-01-02.
 - The key is created only in the migration. If reading code made a new key whenever the old one
   was missing, it would hide the loss and leave every old entry unreadable.

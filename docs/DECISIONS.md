@@ -271,6 +271,16 @@ The developer wrote it; after a review, Claude made the fixes at their request (
 the key, not its text). **Why:** the review had already explained them. The rest of the encryption
 is still the developer's.
 
+### D-044: One-time exception: Claude wrote `entry-cipher.ts` (2027-01-01)
+At the developer's request, explained line by line. The developer then rewrote `encryptEntry` in their own
+style; `decryptEntry` is Claude's.
+**Why:** the developer asked for it. The rest of the encryption is still the developer's.
+
+### D-045: One-time exception: full code shown for `entries.ts` (2027-01-02)
+At the developer's request, Claude showed the real code for locking on save and unlocking on
+read in chat, explained step by step; the developer puts it in the file. **Why:** the developer
+asked for it. The rest of the encryption is still the developer's.
+
 ## Open
 
 | # | Question | Needed by |
@@ -281,7 +291,7 @@ is still the developer's.
 | O-16 | What the bottom bar opens (Journey, Cards, +, Calendar, Profile), and which are in version 1. Proposed: Journey, + and Profile first | Phase 2 |
 | O-17 | Deleting an entry: ask first, undo, or a bin? Proposed: ask first; the row is marked deleted, not removed, because sync needs it | Phase 2 |
 | O-2 | Server-side hashing of the login key: Argon2id or bcrypt? | Phase 4 |
-| O-4 | Library and settings for Argon2id, and which one provides HKDF. `expo-crypto` has no Argon2; `react-native-libsodium` and `react-native-quick-crypto` need a development build | Phase 3, stage 2 |
+| O-4 | Library for Argon2id and HKDF. Proposed: `react-native-quick-crypto` (has both, active, names React Native 0.88 in its docs, same functions as Node, so the code can be tested on the PC). Alternative: `react-native-libsodium` (its HKDF is marked unstable, last release February 2026). Both need a development build | Phase 3, stage 2 |
 | O-9 | Auth tokens: short-lived access token + refresh token, or long-lived session token? | Phase 4 |
 | O-12 | Runtime validation library (proposed: Zod), and whether schemas live in `packages/shared` (would change D-025) | Phase 4 |
 | O-5 | Hosting for the API: Fly.io, Railway or a VPS? | Phase 7 |

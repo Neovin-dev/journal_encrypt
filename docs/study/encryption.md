@@ -1,6 +1,6 @@
 # How encryption works in Moments
 
-Last updated 2026-12-29. This is the design. Each part says which stage builds it; the task
+Last updated 2027-01-02. This is the design. Each part says which stage builds it; the task
 list and progress are in [phase-3-encryption.md](../phases/phase-3-encryption.md).
 
 **Contents:** [The idea](#1-the-idea) · [Words](#2-words-to-know) · [Keys](#3-the-keys) ·
@@ -217,7 +217,7 @@ stage 1 it is only a readable column on the phone.
 
 ## 8. Where the code lives
 
-All in `apps/mobile/src/`. None of the encryption code exists yet.
+All in `apps/mobile/src/`. Stage 1 is built; stage 2 is next.
 
 | File | Job | Stage |
 |---|---|---|

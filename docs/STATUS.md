@@ -1,7 +1,7 @@
 # Status
 
-**Last updated:** 2026-12-30
-**Current phase:** 3 (Encryption), stage 1
+**Last updated:** 2027-01-02
+**Current phase:** 3 (Encryption), stage 2
 
 ## Where things stand
 
@@ -28,10 +28,9 @@
 
 ## Next step
 
-1. Encryption stage 1 (developer writes it): `data-key.ts` is done; next is `entry-cipher.ts`.
-   The steps are in the phase file below.
+1. Encryption stage 1 is done: entries are encrypted in SQLite and it works on the phone.
 2. On the phone, confirm once that Profile shows "API OK, database connected".
-3. Stage 2: choose the Argon2id library (O-4) and make a development build.
+3. Stage 2, step 1: make a development build with the Argon2id library (O-4).
 
 Phase 2 still needs reading, editing and deleting, and an editor for longer entries; this comes
 after encryption stage 1. Before Phase 4, remove the practice tables `client` and
