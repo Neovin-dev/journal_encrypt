@@ -30,7 +30,8 @@
 
 1. Encryption stage 1 is done: entries are encrypted in SQLite and it works on the phone.
 2. On the phone, confirm once that Profile shows "API OK, database connected".
-3. Stage 2, step 1: make a development build with the Argon2id library (O-4).
+3. Stage 2, step 1b: first development build, on Android Studio's virtual phone. Then connect the
+   real phone over USB and install it there too.
 
 Phase 2 still needs reading, editing and deleting, and an editor for longer entries; this comes
 after encryption stage 1. Before Phase 4, remove the practice tables `client` and
@@ -38,7 +39,18 @@ after encryption stage 1. Before Phase 4, remove the practice tables `client` an
 
 ## Blockers and known issues
 
-None.
+**The first Android build fails on Windows' 260-character path limit** (2027-01-02).
+
+- Done: the project now lives in `C:\dev\journal_app` with `nodeLinker: hoisted`. This fixed
+  `react-native-worklets` and `react-native-screens`.
+- Still failing: the app's own C++ part (`:app:buildCMakeDebug`). Its longest path is 337
+  characters, and 48 of 328 paths are 260 or more. Even `C:\j` would leave 15, so shortening
+  the folder further isn't enough.
+- Next (not tried yet): turn on Windows long paths, and replace the SDK's Ninja 1.10.2
+  (`Sdk\cmake\3.22.1\bin\ninja.exe`) with 1.12 or newer, which supports them. Both are needed.
+  Reinstalling the SDK's CMake brings the old Ninja back.
+
+Keep the folder name `journal_app`: Docker Compose uses it to find the database volume.
 
 ## Phases
 

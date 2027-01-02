@@ -281,6 +281,12 @@ At the developer's request, Claude showed the real code for locking on save and 
 read in chat, explained step by step; the developer puts it in the file. **Why:** the developer
 asked for it. The rest of the encryption is still the developer's.
 
+### D-046: Development builds are made on the PC with Android Studio (2027-01-02)
+**Why:** the developer wants to learn a little Android Studio, and nothing has to be uploaded.
+**Rejected for now:** Expo's cloud builds (EAS); still the plan for the release build in Phase 7.
+**Consequence:** the PC needs JDK 17 and the Android SDK. Testing still uses the real phone (D-016),
+now over USB for installing the app.
+
 ## Open
 
 | # | Question | Needed by |

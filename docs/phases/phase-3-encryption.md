@@ -26,7 +26,13 @@ Uninstalling the app loses the key and the entries.
 
 ## Stage 2: password and recovery key (needs a development build)
 
-- [ ] 1. Development build with `react-native-quick-crypto` (proposed, O-4). Needs
+- [ ] 1a. Android tools on the PC (D-046): JDK 17, Android Studio, SDK Platform 37.0, `ANDROID_HOME`,
+      `JAVA_HOME`, USB debugging. The PC side is done (2027-01-02). Left: `adb devices` lists the phone.
+      React Native 0.88 uses Gradle 9.4.1, which can't run on Java 27, so Java 17 is needed.
+- [ ] 1b. A plain development build with `expo-dev-client`, before adding any library, so a tool
+      problem and a library problem can't be mixed up. First on the virtual phone
+      `Medium_Phone_API_37.0` (the real phone isn't at hand), then on the real one.
+- [ ] 1c. Development build with `react-native-quick-crypto` (proposed, O-4). Needs
       `react-native-nitro-modules` 0.36 or newer on React Native 0.88. It is a separate app from
       Expo Go, so it starts with an empty journal.
 - [ ] 2. Password + saved salt → Argon2id → HKDF → vault key. The login key is made the same way in

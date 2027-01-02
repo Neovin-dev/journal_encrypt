@@ -385,6 +385,20 @@ the root layout still wraps it. A folder name in brackets, like `(auth)`, groups
 without adding to the path. To change only one screen's title or hide its top bar, use that
 screen's `options` in the layout instead of a new layout.
 
+### Development builds (2027-01-02)
+
+- **Two halves:** the **native part** (Kotlin/Java/C++, compiled into the installed APK) and the
+  **JavaScript part** (our `src/`, sent by Metro while developing).
+- **Expo Go** is a ready-made native part with a fixed set of libraries. JavaScript can't add
+  native code to it, so a library like `react-native-quick-crypto` needs our own native part.
+- **Development build:** our own app with the libraries we chose, plus developer tools
+  (`expo-dev-client`). It still loads JavaScript from Metro, so edits still appear at once.
+- **Preview / production build:** the JavaScript is packed inside, so no PC is needed.
+- **Rebuild only when the native part changes:** a new native library, native settings in
+  `app.json` (name, icon, plugins), or an Expo SDK upgrade.
+- **A separate app:** a different package name means its own SQLite and SecureStore, so nothing
+  moves over from Expo Go.
+
 ### Tags used on the home screen (2026-12-21)
 
 | Tag | From | Web match |
