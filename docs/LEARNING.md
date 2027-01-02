@@ -496,6 +496,17 @@ Longer notes: [How encryption works](study/encryption.md).
 - **Where it happens:** in transit (HTTPS), at rest (disk; the server can still read it), end to
   end (only the user's devices can read it).
 
+### From password to key (2027-01-02)
+
+- **Argon2id settings:** memory (in KiB), passes (rounds) and parallelism (lanes). They change the
+  result, so they are saved with the salt. Each guess costs an attacker the same time and memory.
+- **Same inputs, same key.** That is why nothing secret has to be saved: the key is made again each time.
+- **HKDF's label** (`info`) gives independent keys from one root. HKDF is fast, so it must never be
+  used on a password directly.
+- **Unicode:** "é" can be stored in two ways that look the same. `normalize("NFKC")` makes them equal.
+- **Known answer test:** fixed input, answer worked out by another program (Node), compared on the phone.
+- **Callback to promise:** older APIs hand the result to a function; `new Promise` lets you `await` it.
+
 ### Keys, nonces, tags and bytes (2026-12-29)
 
 - **Bytes, not text:** ciphers work on bytes. `TextEncoder` turns text into bytes and

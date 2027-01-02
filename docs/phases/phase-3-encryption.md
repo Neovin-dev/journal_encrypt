@@ -32,10 +32,11 @@ Uninstalling the app loses the key and the entries.
 - [ ] 1b. A plain development build with `expo-dev-client`, before adding any library, so a tool
       problem and a library problem can't be mixed up. First on the virtual phone
       `Medium_Phone_API_37.0` (built and installed 2027-01-02), then on the real one.
-- [ ] 1c. Development build with `react-native-quick-crypto` (proposed, O-4). Needs
+- [ ] 1c. Development build with `react-native-quick-crypto` (D-048). Built 2027-01-02 and the library is
+      inside the app; left: see it work on the phone, which step 2 does. Needs
       `react-native-nitro-modules` 0.36 or newer on React Native 0.88. It is a separate app from
       Expo Go, so it starts with an empty journal.
-- [ ] 2. Password + saved salt → Argon2id → HKDF → vault key. The login key is made the same way in
+- [ ] 2. `src/crypto/vault-key.ts`: password + saved salt → Argon2id → HKDF → vault key. The login key is made the same way in
       Phase 4 (D-042). Measure Argon2id on the phone; OWASP's minimum is 19 MiB, 2 passes, 1 lane.
 - [ ] 3. Lock and unlock the data key with the vault key (box 1).
 - [ ] 4. Table version 3: one row with the salt, the Argon2id settings and the boxes.

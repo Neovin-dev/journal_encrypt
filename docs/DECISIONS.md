@@ -292,6 +292,17 @@ now over USB for installing the app.
 **Why:** Windows' 260-character path limit broke the Android build with pnpm's default layout.
 **Consequence:** pnpm no longer catches a package importing something it didn't declare.
 
+### D-048: Argon2id and HKDF come from `react-native-quick-crypto` (2027-01-02), answers O-4
+AES stays with `expo-crypto` (D-041). **Why:** it has both functions, is active, supports React
+Native 0.88, and matches Node's `crypto`, so results can be checked on the PC.
+**Rejected:** `react-native-libsodium` (its HKDF is marked unstable).
+**Consequence:** the app no longer runs in Expo Go; it needs the development build.
+
+### D-049: One-time exception: full code shown for `vault-key.ts` (2027-01-02)
+At the developer's request, Claude showed the real code in chat, explained step by step; the
+developer puts it in the file. **Why:** the developer asked for it after the steps were taught. The
+rest of the encryption is still the developer's.
+
 ## Open
 
 | # | Question | Needed by |
@@ -302,7 +313,6 @@ now over USB for installing the app.
 | O-16 | What the bottom bar opens (Journey, Cards, +, Calendar, Profile), and which are in version 1. Proposed: Journey, + and Profile first | Phase 2 |
 | O-17 | Deleting an entry: ask first, undo, or a bin? Proposed: ask first; the row is marked deleted, not removed, because sync needs it | Phase 2 |
 | O-2 | Server-side hashing of the login key: Argon2id or bcrypt? | Phase 4 |
-| O-4 | Library for Argon2id and HKDF. Proposed: `react-native-quick-crypto` (has both, active, names React Native 0.88 in its docs, same functions as Node, so the code can be tested on the PC). Alternative: `react-native-libsodium` (its HKDF is marked unstable, last release February 2026). Both need a development build | Phase 3, stage 2 |
 | O-9 | Auth tokens: short-lived access token + refresh token, or long-lived session token? | Phase 4 |
 | O-12 | Runtime validation library (proposed: Zod), and whether schemas live in `packages/shared` (would change D-025) | Phase 4 |
 | O-5 | Hosting for the API: Fly.io, Railway or a VPS? | Phase 7 |

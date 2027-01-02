@@ -225,6 +225,7 @@ All in `apps/mobile/src/`. Stage 1 is built; stage 2 is next.
 | `crypto/entry-cipher.ts` | Encrypts and decrypts one entry. Knows no SQL | 1 |
 | `db/migrations.ts` | Version 2: makes the key and the new table | 1 |
 | `db/entries.ts` | Encrypts before `INSERT`, decrypts after `SELECT` | 1 |
+| `crypto/vault-key.ts` | Turns the password and salt into the vault key. Saves nothing | 2 |
 | Vault files and screens | Create, unlock, change password, recover | 2 |
 
 Screens call `createMoment` and `listEntries` as before and never touch keys.
@@ -237,8 +238,8 @@ Screens call `createMoment` and `listEntries` as before and never touch keys.
 4. Never invent a cipher. Use the library's functions.
 5. Encrypt before anything leaves the phone.
 
-**Libraries:** `expo-crypto` for AES (D-041) and `expo-secure-store` for the key. The Argon2id
-library is still open (O-4) and needs a development build.
+**Libraries:** `expo-crypto` for AES (D-041) and `expo-secure-store` for the key. Argon2id
+and HKDF come from `react-native-quick-crypto` (D-048), which needs a development build.
 
 ## 9. Test yourself
 

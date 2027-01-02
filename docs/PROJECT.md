@@ -70,7 +70,7 @@ The current phase and progress live in `STATUS.md`; each phase's detailed plan l
 | Mobile app | **React Native + Expo** (TypeScript), Expo Router for navigation | One codebase for Android and iOS; Expo's cloud builds work from Windows; widely used in industry |
 | On-device storage | **SQLite** (`expo-sqlite`) | A real local database, so the app works fully offline |
 | Secrets on device | **Expo SecureStore** + biometric unlock | Keys and tokens go in the OS keychain/keystore, never in plain storage |
-| Crypto | An audited library such as **libsodium**; exact choice open (O-4) | Never invent your own crypto; React Native has no full WebCrypto |
+| Crypto | **`expo-crypto`** for AES (D-041), **`react-native-quick-crypto`** for Argon2id and HKDF (D-048) | Never invent your own crypto; React Native has no full WebCrypto |
 | Backend | **Node.js + Express 5 + TypeScript** | Same language as the app, so types are shared; small and explicit |
 | Database | **PostgreSQL 17** with the raw `pg` driver (no ORM) | Learn SQL, indexes and transactions directly |
 | Migrations | **dbmate** | Plain `.sql` files with up and down sections |

@@ -31,9 +31,9 @@
 1. Encryption stage 1 is done: entries are encrypted in SQLite and it works on the phone.
 2. On the phone, confirm once that Profile shows "API OK, database connected".
 3. Stage 2, step 1b: the first development build succeeded and was installed on the virtual phone
-   (2027-01-02). It opens, but its journal is still empty: check there that a moment saves and
-   survives a restart. Then step 1c, the password library. Install on the real phone over USB when
-   it is at hand.
+   (2027-01-02). Still to check there: a moment saves and survives a restart. Install on the real
+   phone over USB when it is at hand.
+4. Step 1c: the password library is installed and built in. Now step 2: `crypto/vault-key.ts`.
 
 Phase 2 still needs reading, editing and deleting, and an editor for longer entries; this comes
 after encryption stage 1. Before Phase 4, remove the practice tables `client` and
