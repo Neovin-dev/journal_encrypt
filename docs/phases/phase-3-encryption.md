@@ -31,7 +31,7 @@ Uninstalling the app loses the key and the entries.
       React Native 0.88 uses Gradle 9.4.1, which can't run on Java 27, so Java 17 is needed.
 - [ ] 1b. A plain development build with `expo-dev-client`, before adding any library, so a tool
       problem and a library problem can't be mixed up. First on the virtual phone
-      `Medium_Phone_API_37.0` (the real phone isn't at hand), then on the real one.
+      `Medium_Phone_API_37.0` (built and installed 2027-01-02), then on the real one.
 - [ ] 1c. Development build with `react-native-quick-crypto` (proposed, O-4). Needs
       `react-native-nitro-modules` 0.36 or newer on React Native 0.88. It is a separate app from
       Expo Go, so it starts with an empty journal.

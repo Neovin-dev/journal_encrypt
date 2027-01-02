@@ -287,6 +287,11 @@ asked for it. The rest of the encryption is still the developer's.
 **Consequence:** the PC needs JDK 17 and the Android SDK. Testing still uses the real phone (D-016),
 now over USB for installing the app.
 
+### D-047: The project lives in `C:\dev\journal_app` with a flat install (2027-01-02), refines D-018
+`nodeLinker: hoisted` is on, and the copy in `Documents\journal_app` is no longer used.
+**Why:** Windows' 260-character path limit broke the Android build with pnpm's default layout.
+**Consequence:** pnpm no longer catches a package importing something it didn't declare.
+
 ## Open
 
 | # | Question | Needed by |

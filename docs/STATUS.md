@@ -30,8 +30,10 @@
 
 1. Encryption stage 1 is done: entries are encrypted in SQLite and it works on the phone.
 2. On the phone, confirm once that Profile shows "API OK, database connected".
-3. Stage 2, step 1b: first development build, on Android Studio's virtual phone. Then connect the
-   real phone over USB and install it there too.
+3. Stage 2, step 1b: the first development build succeeded and was installed on the virtual phone
+   (2027-01-02). It opens, but its journal is still empty: check there that a moment saves and
+   survives a restart. Then step 1c, the password library. Install on the real phone over USB when
+   it is at hand.
 
 Phase 2 still needs reading, editing and deleting, and an editor for longer entries; this comes
 after encryption stage 1. Before Phase 4, remove the practice tables `client` and
@@ -39,15 +41,12 @@ after encryption stage 1. Before Phase 4, remove the practice tables `client` an
 
 ## Blockers and known issues
 
-**The first Android build fails on Windows' 260-character path limit** (2027-01-02).
+No blockers. **Android builds on Windows need this setup** (path limit solved 2027-01-02), or they
+fail with `build.ninja still dirty after 100 tries` or `Filename longer than 260 characters`:
 
-- Done: the project now lives in `C:\dev\journal_app` with `nodeLinker: hoisted`. This fixed
-  `react-native-worklets` and `react-native-screens`.
-- Still failing: the app's own C++ part (`:app:buildCMakeDebug`). Its longest path is 337
-  characters, and 48 of 328 paths are 260 or more. Even `C:\j` would leave 15, so shortening
-  the folder further isn't enough.
-- Next (not tried yet): turn on Windows long paths, and replace the SDK's Ninja 1.10.2
-  (`Sdk\cmake\3.22.1\bin\ninja.exe`) with 1.12 or newer, which supports them. Both are needed.
+- the project in a short folder (`C:\dev\journal_app`) with `nodeLinker: hoisted`;
+- `LongPathsEnabled` set to 1 in Windows;
+- Ninja 1.13.2 in `Sdk\cmake\3.22.1\bin` (the original is `ninja-old.exe` beside it).
   Reinstalling the SDK's CMake brings the old Ninja back.
 
 Keep the folder name `journal_app`: Docker Compose uses it to find the database volume.
